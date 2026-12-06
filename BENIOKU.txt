@@ -1,0 +1,52 @@
+PORTFÖY PANELİM — KURULUM (SÜRÜM 4)
+==================================
+
+Bu sürüm EK PAKET GEREKTİRMEZ (yfinance kurulmaz). Sadece Python yeterli.
+
+ÖNEMLİ: Zip dosyasını önce AYIKLA. Zip'e çift tıklayıp içinden çalıştırırsan
+Windows dosyaları geçici bir klasöre açar ve veriler kaydedilemez.
+  Zip'e sağ tık > "Tümünü ayıkla..." > örn. Belgeler\portfoy-panelim
+
+1) PYTHON (bir kez)
+   python.org/downloads > Python'u indir. Kurulumun ilk ekranında
+   "Add python.exe to PATH" kutusunu MUTLAKA işaretle.
+   Kontrol: Başlat > "cmd" yaz > aç > "py --version" yaz. Sürüm görünmeli.
+
+2) GÜNCELLEME
+   Ayıkladığın klasördeki guncelle.bat dosyasına çift tıkla.
+   1-2 dakika sürer, bitince panel kendiliğinden açılır.
+   Sayfanın üstünde "Son güncelleme" bugünün saatini göstermeli.
+
+3) SORUN OLURSA
+   Klasörde guncelle_log.txt oluşur. Son 10-20 satırını Claude'a gönder.
+   Bazı kalemler alınamazsa panelin üstünde "X kalem güncellenemedi" yazar;
+   diğer veriler yine günceldir.
+
+4) OTOMATİK ÇALIŞTIRMA (isteğe bağlı)
+   Başlat > "Görev Zamanlayıcı" > "Temel Görev Oluştur" > Günlük, 09:00 >
+   "Program başlat" > guncelle.bat dosyasını seç.
+   "Başlangıç yeri" kutusuna klasörün yolunu yaz (örn. C:\Users\...\portfoy-panelim).
+
+YENİ: OLASILIKLAR SAYFASI (5. sekme)
+   - Her güncellemede son ~20 yılın haftalık verisi çekilir (ilk çalıştırma biraz uzun sürebilir).
+   - Her varlık için bugünkü koşulların (dolar, 10 yıllık faiz, VIX, kredi, trend) geçmişte
+     oluştuğu haftalar bulunur; sonraki 1 ve 3 ayda ne olduğu sayılır. Yüzdeler bu sayımdır.
+   - "Neyi ne etkiler" tablosu, bilinen ilişkilerin (ör. DXY ↑ → altın ↓) 20 yılda ve
+     son 1 yılda gerçekten işleyip işlemediğini korelasyonla gösterir.
+   - Haber analizi: Midas'tan okuduğun haberi sayfadaki kutuya yapıştır > "Analiz et".
+     Ya da klasördeki haberler.txt dosyasına yapıştır (haberleri --- ile ayır).
+     Ayrıca CNBC, MarketWatch, Bloomberg HT, AA başlıkları otomatik okunur.
+   - Hüküm = geçmiş olasılık + son 7 günün haber yönü + bizim kurallarımız
+     (BTC ve yarı iletken kuralları kapalıysa istatistik ne derse desin "Bulaşma").
+   - Analiz anahtar kelime tabanlıdır; çok önemli bir haberi bana (Claude'a) da gönder.
+
+SEKTÖR AKIŞLARI
+   Gerçek ETF para akışı ücretli servislerdedir. Bu panel hacim yöntemiyle TAHMİN gösterir
+   (kapanışın gün içi aralıktaki yeri x dolar hacmi). Alım-satım baskısını gösterir,
+   gerçek fon giriş-çıkışı değildir.
+
+VERİ KAYNAKLARI
+   Fiyatlar: Yahoo Finance. Altın/gümüş/petrol vadeli kontrat fiyatıdır.
+   Faiz, enflasyon beklentisi, reel faiz, kredi spread'leri: FRED (1 iş günü gecikmeli).
+
+Bu panel yatırım tavsiyesi değil, karar çerçevesidir.

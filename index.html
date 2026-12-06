@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portföy Panelim</title>
+<style>
+  :root{
+    --bg:#f4f3ef; --card:#ffffff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e4e2db;
+    --accent:#1f5f4a; --accent-soft:#e3efe9; --warn:#a15c00; --warn-soft:#fbefdc;
+    --bad:#a33a2c; --bad-soft:#f8e3df; --info:#2d5a8c; --info-soft:#e2ebf5; --gray-soft:#ecebe6;
+    --pos:22,128,82; --neg:190,60,45;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141412; --card:#1d1d1a; --ink:#ecebe6; --muted:#9a988f; --line:#33322e;
+      --accent:#6fc2a1; --accent-soft:#1f3a30; --warn:#e7a54a; --warn-soft:#3b2c16;
+      --bad:#e88a7c; --bad-soft:#3d221d; --info:#8db6e6; --info-soft:#1e2c3d; --gray-soft:#2a2a26;
+      --pos:80,190,140; --neg:235,120,105; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:24px;margin:0;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px}
+  .clock{text-align:right}
+  .clock b{font-size:20px;font-variant-numeric:tabular-nums}
+  nav{display:flex;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
+  nav button,.seg button{font:inherit;font-size:13px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  nav button.on,.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tab{display:none}.tab.on{display:block}
+  .banner{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13px}
+  .banner.warn{background:var(--warn-soft);color:var(--warn)}
+  .banner.info{background:var(--info-soft);color:var(--info)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .lbl{color:var(--muted);font-size:12px}
+  .kpi .val{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+  .kpi input{width:100%;font:inherit;font-size:20px;font-weight:600;border:none;background:transparent;color:var(--ink);padding:0}
+  .kpi input:focus{outline:2px solid var(--accent-soft);border-radius:4px}
+  h2{font-size:16px;margin:22px 0 10px}
+  h3{font-size:12px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+  .today{border-left:4px solid var(--accent)}
+  .today ul{margin:6px 0 0;padding-left:18px}.today li{margin:4px 0}
+  table{width:100%;border-collapse:collapse}
+  .tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--gray-soft);font-weight:600;font-size:12px}
+  tr:last-child td{border-bottom:none}
+  tr.is-today td{background:var(--accent-soft)}
+  tr.is-past td:first-child{color:var(--muted)}
+  .note{color:var(--muted);font-size:12px}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .up{color:rgb(var(--pos))}.dn{color:rgb(var(--neg))}
+  select{font:inherit;font-size:12px;border-radius:999px;padding:3px 8px;border:1px solid var(--line);cursor:pointer}
+  .st-Bekliyor{background:var(--warn-soft);color:var(--warn)}
+  .st-Yapıldı{background:var(--accent-soft);color:var(--accent)}
+  .st-İptal{background:var(--bad-soft);color:var(--bad)}
+  .st-Sadece{background:var(--info-soft);color:var(--info)}
+  .st-Sürekli{background:var(--gray-soft);color:var(--muted)}
+  .checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .checks label:last-child{border-bottom:none}
+  .checks input{margin-top:3px;width:17px;height:17px;accent-color:var(--accent)}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .links a{padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px}
+  .mkt td{padding:6px 4px;border-bottom:1px solid var(--line)}
+  .mkt tr:last-child td{border-bottom:none}
+  .mkt{table-layout:fixed}.mkt .name{font-weight:500;width:44%}.mkt td:nth-child(2){width:76px}.mkt td:nth-child(3){width:18%}.mkt td:nth-child(4){width:20%}
+  .spark{display:block}
+  .seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+  .seg button{padding:5px 11px;font-size:12px}
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.ok{background:var(--accent-soft);color:var(--accent)}
+  .pill.no{background:var(--bad-soft);color:var(--bad)}
+  .pill.mid{background:var(--warn-soft);color:var(--warn)}
+  .rank{display:flex;gap:6px;flex-wrap:wrap}
+  .rank .chip{border-radius:10px;padding:6px 10px;min-width:96px;font-size:12px;border:1px solid var(--line)}
+  .rank .chip b{display:block;font-size:13px}
+  .heat{overflow:auto;max-height:560px}
+  .heat table{font-size:12px}
+  .heat th,.heat td{padding:5px 7px;white-space:nowrap;border-bottom:1px solid var(--line)}
+  .heat thead th{position:sticky;top:0;z-index:2;text-align:center}
+  .heat td.dt,.heat th.dt{position:sticky;left:0;background:var(--card);z-index:1;text-align:left}
+  .heat thead th.dt{z-index:3;background:var(--gray-soft)}
+  .heat td.c{text-align:right;font-variant-numeric:tabular-nums}
+  .heat td.pc{color:var(--muted);text-align:right;border-right:1px solid var(--line)}
+  .est{opacity:.85}
+  .bars svg text{font:11px -apple-system,Segoe UI,sans-serif;fill:var(--ink)}
+  .trig td{padding:9px 10px}
+  .ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+  .ocard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--line)}
+  .ocard.ok{border-top-color:rgb(var(--pos))}.ocard.no{border-top-color:rgb(var(--neg))}.ocard.mid{border-top-color:var(--warn)}
+  .ocard .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .ocard .ad{font-weight:600;font-size:15px}
+  .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .pbar{position:relative;height:10px;background:var(--gray-soft);border-radius:6px;margin:8px 0 4px}
+  .pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+  .pbar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+  .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .mini div{background:var(--gray-soft);border-radius:8px;padding:6px 8px;font-size:11px;color:var(--muted)}
+  .mini b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .kos{font-size:12px;margin:6px 0;padding:0;list-style:none}
+  .kos li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+  .kos li.off{opacity:.5;text-decoration:line-through}
+  .why{font-size:12.5px;margin:8px 0 0;padding-left:16px}.why li{margin:3px 0}
+  .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+  .lists .card b.t{display:block;margin-bottom:6px}
+  .lists ul{margin:0;padding-left:18px}
+  .kor{display:inline-block;width:70px;height:8px;background:var(--gray-soft);border-radius:4px;position:relative;vertical-align:middle;margin-left:6px}
+  .kor i{position:absolute;top:0;bottom:0;border-radius:4px}
+  .kor:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+  textarea{width:100%;min-height:110px;font:inherit;font-size:13px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+  .hb{border-bottom:1px solid var(--line);padding:9px 0}.hb:last-child{border-bottom:none}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;margin:2px 4px 0 0;background:var(--gray-soft)}
+  .tag.p{background:rgba(var(--pos),.14);color:rgb(var(--pos))}.tag.n{background:rgba(var(--neg),.14);color:rgb(var(--neg))}
+  footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .btn{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Portföy Panelim</h1>
+    <div class="sub" id="updTxt">Veri yükleniyor…</div>
+  </div>
+  <div class="clock">
+    <div class="sub" id="dateTxt"></div>
+    <b id="timeTxt"></b> <span class="sub">TSİ</span>
+  </div>
+</header>
+
+<nav id="nav">
+  <button data-t="panel" class="on">Panel</button>
+  <button data-t="tetik">Tetikleyiciler</button>
+  <button data-t="piyasa">Piyasa</button>
+  <button data-t="akis">Sektör ETF akışları</button>
+  <button data-t="olas">Olasılıklar</button>
+</nav>
+
+<div id="banner"></div>
+
+<!-- ============ PANEL ============ -->
+<section class="tab on" id="t-panel">
+  <div class="grid">
+    <div class="card kpi"><div class="lbl">VOO ($)</div><input id="h_voo" inputmode="decimal"></div>
+    <div class="card kpi"><div class="lbl">QQQ ($)</div><input id="h_qqq" inputmode="decimal"></div>
+    <div class="card kpi"><div class="lbl">BTC ($) · 4 Ara'da satıldı</div><input id="h_btc" inputmode="decimal"></div>
+    <div class="card kpi"><div class="lbl">Nakit ($)</div><input id="h_cash" inputmode="decimal"></div>
+    <div class="card kpi"><div class="lbl">Toplam ABD tarafı</div><div class="val" id="h_total">—</div></div>
+  </div>
+
+  <div class="card today"><b>Bugün yapılacaklar</b><ul id="todayList"></ul></div>
+
+  <h2>Günlük kontrol listesi</h2>
+  <div class="card checks" id="checks"></div>
+
+  <h2>Alım takvimi</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Gün / Tetikleyici</th><th>İşlem</th><th>Tutar</th><th>Saat (TSİ)</th><th>Durum</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table></div>
+
+  <h2>Kurallar</h2>
+  <div class="card"><ul style="margin:0;padding-left:18px">
+    <li><b>BTC:</b> 4 Aralık'ta satıldı. Geri dönüş için iki şart birlikte gerekli: kuantuma dayanıklılıkta somut adım ve fiyatın 63.000$ üstüne çıkması.</li>
+    <li><b>Altın ve gümüş:</b> Gremse satışı iptal; altın yedek kasa olarak tutulur. Gümüş yalnızca kurallarla satılır (48$ / 55$ / haftalık 38$ altı).</li>
+    <li><b>Kredi kapısı:</b> HY spread haftalık +0,25 puandan fazla artarsa, ya da CCC spread haftalık +1,0 puan artar veya 16'yı geçerse tek hisse alımı ertelenir. VOO etkilenmez.</li>
+    <li><b>Yarı iletken dönüşü:</b> 3 göstergeden 2'si olumluysa SMH/SOXX en fazla 200$.</li>
+    <li><b>Alım saati:</b> 18:15 sonrası, limit emir. Piyasa öncesi alım yok. Kaçırılan alım ikiye katlanmaz.</li>
+  </ul></div>
+
+  <h2>Hızlı bağlantılar</h2>
+  <div class="links">
+    <a href="https://claude.ai/artifact/CQGEBAJiPFNT6RSXyrvJQJ" target="_blank" rel="noopener">Takvim tablosu (Sheet)</a>
+    <a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">HY spread</a>
+    <a href="https://fred.stlouisfed.org/series/BAMLH0A3HYC" target="_blank" rel="noopener">CCC spread</a>
+    <a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener">BTC grafiği</a>
+    <a href="https://www.tradingview.com/symbols/SPX/" target="_blank" rel="noopener">S&amp;P 500</a>
+    <a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">Ons altın</a>
+    <a href="https://www.tradingview.com/symbols/XAGUSD/" target="_blank" rel="noopener">Ons gümüş</a>
+  </div>
+</section>
+
+<!-- ============ TETİKLEYİCİLER ============ -->
+<section class="tab" id="t-tetik">
+  <div class="banner info">Bu tablo son çekilen veriye göre kurallarımızı kendiliğinden kontrol eder. Fiyatlar günlük kapanıştır; S&amp;P'deki 4 saatlik teyidi grafikten ayrıca kontrol et.</div>
+  <div class="tbl"><table class="trig">
+    <thead><tr><th>Kural</th><th class="num">Şu an</th><th class="num">Eşik</th><th>Durum</th><th>Ne yapılır</th></tr></thead>
+    <tbody id="trigBody"></tbody>
+  </table></div>
+  <h2>Yarı iletken dönüş göstergeleri</h2>
+  <div class="tbl"><table class="trig"><tbody id="semiBody"></tbody></table></div>
+  <div class="card" style="margin-top:10px;display:flex;gap:10px;align-items:center">
+    <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="fedCut" style="width:17px;height:17px;accent-color:var(--accent)"> Fed faiz indirimine başladı (elle işaretle)</label>
+  </div>
+</section>
+
+<!-- ============ PİYASA ============ -->
+<section class="tab" id="t-piyasa">
+  <div class="toolbar"><span class="sub">Değişim:</span>
+    <div class="seg" id="mktSeg"><button data-k="d1" class="on">1 gün</button><button data-k="h1">1 hafta</button><button data-k="a1">1 ay</button></div>
+  </div>
+  <div class="grid4" id="mktGrid"></div>
+</section>
+
+<!-- ============ AKIŞ ============ -->
+<section class="tab" id="t-akis">
+  <div class="banner warn" id="flowNote"></div>
+  <div class="grid" id="flowCards"></div>
+  <div class="card" style="margin-bottom:12px"><h3>Net akış sıralaması · en çok girenden en çok çıkana</h3><div class="rank" id="rank"></div></div>
+  <div class="toolbar">
+    <div class="seg" id="winSeg"><button data-w="1">1 gün</button><button data-w="5">5 gün</button><button data-w="10">10 gün</button><button data-w="20" class="on">20 gün</button><button data-w="60">60 gün</button></div>
+    <div class="seg" id="setSeg"><button data-s="sektor" class="on">11 ana sektör</button><button data-s="tema">Temalar</button></div>
+    <span class="sub">Renk koyuluğu, her ETF'in kendi en büyük hareketine göredir. Tutarlar milyon $.</span>
+  </div>
+  <div class="card bars" style="margin-bottom:12px"><h3 id="barTitle">Dönem toplam net akış</h3><div id="bars"></div></div>
+  <div class="card heat"><table id="heat"></table></div>
+</section>
+
+<!-- ============ OLASILIKLAR ============ -->
+<section class="tab" id="t-olas">
+  <div class="banner info"><b>Bu sayfa nasıl çalışır?</b> Güncelleme her çalıştığında son ~20 yılın haftalık verisi çekilir. Her varlık için bugünkü koşullar (dolar yönü, 10 yıllık faiz yönü, VIX, kredi koşulları, kendi trendi) bulunur; geçmişte <b>aynı koşulların oluştuğu haftalarda</b> sonraki 3 ayda ne olduğu sayılır. Yüzdeler bu sayımdır, kehanet değildir. Bunlara haberlerin yönü ve bizim plan kurallarımız eklenip hüküm verilir.</div>
+  <div id="olasDemo"></div>
+  <h2 style="margin-top:6px">Piyasa rejimi · son 4 hafta</h2>
+  <div class="grid" id="rejim"></div>
+  <h2>Karar ekranı</h2>
+  <div class="lists" id="hukumList"></div>
+  <div class="ogrid" id="olasCards"></div>
+  <h2>Neyi ne etkiler? · bilinen ilişkiler şu an geçerli mi?</h2>
+  <div class="note" style="margin-bottom:8px">Korelasyon −1 ile +1 arasıdır: −1 tam ters, +1 tam aynı yönde hareket. 0,2'nin altı zayıf ilişki sayılır. "20 yıl" uzun dönem kuralı, "son 1 yıl" bugün hâlâ işleyip işlemediğini gösterir.</div>
+  <div class="tbl"><table class="trig"><thead><tr><th>İlişki</th><th class="num">20 yıl</th><th class="num">Son 1 yıl</th><th>Kural bugün</th><th>Şu anki etkisi</th></tr></thead><tbody id="iliskiBody"></tbody></table></div>
+  <h2>Haber analizi</h2>
+  <div class="card" style="margin-bottom:12px">
+    <h3>Midas veya başka bir yerden haber yapıştır</h3>
+    <textarea id="haberIn" placeholder="Örn: Kasım ayı tarım dışı istihdam verisi beklentilerin altında kaldı... (Analist notu dahil tamamını yapıştırabilirsin)"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="haberEkle">Analiz et ve kaydet</button><span class="note">Kaydedilen haberler 7 gün boyunca karar ekranındaki "haber eğilimi"ne katılır. Analiz anahtar kelime tabanlıdır; olumsuz cümleleri (ör. "artırmadı") her zaman doğru okuyamaz.</span></div>
+  </div>
+  <div class="grid" id="haberEgilim"></div>
+  <div class="card" id="haberList"></div>
+  <h2>Yorumcuların seviyeleri · canlı durum</h2>
+  <div class="tbl"><table class="trig"><thead><tr><th>Kim</th><th>Varlık</th><th class="num">Seviye</th><th class="num">Şu an</th><th>Durum</th><th>Ne anlama geliyor</th></tr></thead><tbody id="seviyeBody"></tbody></table></div>
+  <h2>Kendi kurallarımız (elle işaretle)</h2>
+  <div class="card checks"><label><input type="checkbox" id="kuantum"> <span>Bitcoin'de kuantuma dayanıklılık için somut adım atıldı (BIP teklifi kabul edildi / yol haritası açıklandı)</span></label></div>
+</section>
+
+<footer>
+  <span>Durumlar ve tutarlar bu tarayıcıda saklanır. Yatırım tavsiyesi değil, karar çerçevesidir.</span>
+  <button class="btn" id="resetBtn">Takvim durumlarını sıfırla</button>
+</footer>
+</div>
+
+<script src="veri.js"></script>
+<script>
+const V = window.PANEL_VERI || null;
+
+/* ---------------- yardımcılar ---------------- */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const fmt = (x,d=2)=> x==null||isNaN(x) ? "—" : Number(x).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign = (x,d=2,suf="%")=> x==null ? "—" : (x>0?"+":"")+fmt(x,d)+suf;
+const cls = x=> x==null ? "" : x>0 ? "up" : x<0 ? "dn" : "";
+function istanbulNow(){
+  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value; return {iso:`${g("year")}-${g("month")}-${g("day")}`,time:`${g("hour")}:${g("minute")}`};
+}
+function findP(t){ if(!V) return null; for(const g of Object.values(V.piyasa)) for(const r of g) if(r.t===t) return r; return null; }
+function findF(id){ if(!V) return null; for(const g of Object.values(V.fred)) for(const r of g) if(r.id===id) return r; return null; }
+function trDate(iso){ const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("tr-TR",{day:"2-digit",month:"short",weekday:"short"}); }
+
+/* ---------------- sekmeler ---------------- */
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+b.dataset.t));
+  store.set("tab",b.dataset.t);
+  if(b.dataset.t==="akis"&&typeof renderFlow==="function") renderFlow();
+});
+const lastTab=store.get("tab","panel"); const lb=document.querySelector(`#nav button[data-t="${lastTab}"]`); if(lb) lb.click();
+
+/* ---------------- üst bilgi ---------------- */
+function renderClock(){
+  const n=istanbulNow(); document.getElementById("timeTxt").textContent=n.time;
+  document.getElementById("dateTxt").textContent=new Date().toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function renderBanner(){
+  const b=document.getElementById("banner"), u=document.getElementById("updTxt");
+  if(!V){ u.textContent="Veri yok"; b.innerHTML=`<div class="banner warn">Piyasa verisi bulunamadı. Klasördeki <b>guncelle</b> dosyasını çalıştır, sonra bu sayfayı yenile.</div>`; return; }
+  u.textContent="Son güncelleme: "+V.guncellendi+(V.demo?" · ÖRNEK VERİ":"");
+  const yas=(Date.now()-new Date(V.guncellendi.replace(" ","T")).getTime())/36e5;
+  if(V.demo) b.innerHTML=`<div class="banner warn">Şu an <b>örnek (demo) veri</b> gösteriliyor; rakamlar gerçek değil. Gerçek veri için <b>guncelle</b> dosyasını çalıştır.</div>`;
+  else if(V.hatalar&&V.hatalar.length) b.innerHTML=`<div class="banner warn"><details><summary>${V.hatalar.length} kalem güncellenemedi (diğerleri güncel)</summary><div style="margin-top:6px">${V.hatalar.map(h=>String(h).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))).join("<br>")}</div></details></div>`;
+  if(!V.demo&&yas>24) b.innerHTML=`<div class="banner warn">Veri ${Math.floor(yas)} saat önce güncellenmiş. <b>guncelle</b> dosyasını çalıştırıp sayfayı yenile.</div>`;
+}
+
+/* ---------------- PANEL ---------------- */
+const PLAN=[
+  {id:"btcw",day:"Her pazartesi",date:null,weekly:true,op:"BTC dönüş kontrolü",amt:"—",time:"—",st:"Sürekli",note:"BTC satıldı (4 Ara). Dönüş şartı: kuantum için somut adım + fiyat 63.000$ üstü"},
+  {id:"voo1",day:"1 Ara (Salı)",date:"2026-12-01",op:"VOO (aylık yeni para)",amt:"300$",time:"18:15+",st:"Yapıldı",note:"675,51$'dan alındı"},
+  {id:"nfp",day:"4 Ara (Cuma)",date:"2026-12-04",op:"ABD tarım dışı istihdam verisi",amt:"—",time:"16:30",st:"Sadece izle",note:"−6 bin, işsizlik %4,0"},
+  {id:"fed",day:"9 Ara (Çar)",date:"2026-12-09",op:"Fed kararı ve basın toplantısı",amt:"—",time:"22:00 / 22:30",st:"Sadece izle",note:"Beklenti +25 bp artırım; işlem yok"},
+  {id:"voo10",day:"10 Ara (Per)",date:"2026-12-10",op:"VOO",amt:"650$",time:"18:15+",st:"Bekliyor",note:"Sinyal beklemeden, limit emir"},
+  {id:"voo530s",day:"Şatıroğlu \"dönüş\" derse (son gün 5 Ocak)",date:null,op:"VOO (nakit)",amt:"530$",time:"Ertesi işlem günü 18:15+",st:"Bekliyor",note:"Sinyal gelmezse 5 Ocak alımına eklenir"},
+  {id:"silver",day:"Ons gümüş > 48$ / > 55$ / haftalık < 38$",date:null,op:"Gümüş satışı → dolar → Midas",amt:"1 kg / 1 kg / 1 kg",time:"10:00-17:00",st:"Bekliyor",note:"Kural tabanlı satış"},
+  {id:"voojan",day:"5 Ocak",date:"2027-01-05",op:"VOO",amt:"697$+ (sinyal gelmediyse +530$)",time:"18:15+",st:"Bekliyor",note:"300$ aylık + ~397$ nakit"},
+  {id:"voofeb",day:"2 Şubat",date:"2027-02-02",op:"VOO + gümüşü yeniden değerlendir",amt:"300$+",time:"18:15+",st:"Bekliyor",note:"300$ aylık"},
+  {id:"weekly",day:"Her hafta",date:null,op:"Kredi kapısı + 10 yıllık faiz kontrolü",amt:"—",time:"—",st:"Sürekli",note:"3 göstergeden 2'si olumlu → SMH/SOXX en fazla 200$"}
+];
+const STATUSES=["Bekliyor","Yapıldı","İptal","Sadece izle","Sürekli"];
+const CHECKS=[
+  {id:"c_olas",txt:"Olasılıklar sekmesinde hükmü değişen varlık var mı? Yeni haber varsa yapıştır."},
+  {id:"c_plan",txt:"Bugün takvimde işlem var mı? Varsa 18:15 sonrası limit emir."},
+  {id:"c_trig",txt:"Tetikleyiciler sekmesinde yeşile/kırmızıya dönen kural var mı?"}
+];
+const statusOf=i=>store.get("st_"+i.id,i.st);
+function renderPlan(){
+  const today=istanbulNow().iso, tb=document.getElementById("plan"); tb.innerHTML="";
+  PLAN.forEach(it=>{
+    const tr=document.createElement("tr");
+    if(it.date===today) tr.className="is-today"; else if(it.date&&it.date<today) tr.className="is-past";
+    const st=statusOf(it);
+    tr.innerHTML=`<td>${it.day}</td><td>${it.op}<div class="note">${it.note}</div></td><td>${it.amt}</td><td>${it.time}</td>
+      <td><select data-id="${it.id}" class="st-${st.split(" ")[0]}">${STATUSES.map(s=>`<option ${s===st?"selected":""}>${s}</option>`).join("")}</select></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("select").forEach(s=>s.onchange=e=>{store.set("st_"+e.target.dataset.id,e.target.value);renderPlan();renderToday();});
+}
+function renderToday(){
+  const today=istanbulNow().iso, ul=document.getElementById("todayList");
+  const items=PLAN.filter(p=>p.daily||(p.date===today&&!["Yapıldı","İptal"].includes(statusOf(p))));
+  if(new Date().toLocaleDateString("en-US",{timeZone:"Europe/Istanbul",weekday:"short"})==="Mon") PLAN.filter(p=>p.weekly).forEach(p=>items.push(p));
+  const overdue=PLAN.filter(p=>p.date&&p.date<today&&statusOf(p)==="Bekliyor");
+  ul.innerHTML="";
+  items.forEach(p=>{const li=document.createElement("li");li.innerHTML=`<b>${p.time}</b> · ${p.op}${p.amt!=="—"?" — "+p.amt:""} <span class="note">${p.note}</span>`;ul.appendChild(li);});
+  overdue.forEach(p=>{const li=document.createElement("li");li.innerHTML=`<span style="color:var(--warn)">Kaçırıldı:</span> ${p.day} · ${p.op} ${p.amt} <span class="note">— sonraki uygun güne kaydır, ikiye katlama</span>`;ul.appendChild(li);});
+  trigHits().forEach(t=>{const li=document.createElement("li");li.innerHTML=`<span style="color:var(--accent)">Tetiklendi:</span> ${t}`;ul.appendChild(li);});
+  if(!ul.children.length) ul.innerHTML=`<li class="note">Bugün takvimde işlem yok.</li>`;
+}
+function renderChecks(){
+  const today=istanbulNow().iso, saved=store.get("checks_"+today,{}), box=document.getElementById("checks"); box.innerHTML="";
+  CHECKS.forEach(c=>{const l=document.createElement("label");l.innerHTML=`<input type="checkbox" ${saved[c.id]?"checked":""} data-id="${c.id}"><span>${c.txt}</span>`;box.appendChild(l);});
+  box.querySelectorAll("input").forEach(cb=>cb.onchange=e=>{const s=store.get("checks_"+today,{});s[e.target.dataset.id]=e.target.checked;store.set("checks_"+today,s);});
+}
+const HOLD={voo:"993",qqq:"419",btc:"0",cash:"1877"};
+const num=v=>parseFloat(String(v).replace(/\./g,"").replace(",","."))||0;
+function renderHoldings(){
+  ["voo","qqq","btc","cash"].forEach(k=>{const el=document.getElementById("h_"+k);el.value=store.get("h_"+k,HOLD[k]);el.oninput=()=>{store.set("h_"+k,el.value);renderTotal();};});
+  renderTotal();
+}
+function renderTotal(){let t=0;["voo","qqq","btc","cash"].forEach(k=>t+=num(document.getElementById("h_"+k).value));document.getElementById("h_total").textContent=t.toLocaleString("tr-TR",{maximumFractionDigits:0})+" $";}
+document.getElementById("resetBtn").onclick=e=>{
+  const b=e.target; if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Emin misin? Tekrar bas";setTimeout(()=>{delete b.dataset.armed;b.textContent="Takvim durumlarını sıfırla";},3000);return;}
+  PLAN.forEach(p=>{try{localStorage.removeItem("st_"+p.id);}catch(_){}}); delete b.dataset.armed; b.textContent="Takvim durumlarını sıfırla"; renderPlan(); renderToday();
+};
+
+/* ---------------- TETİKLEYİCİLER ---------------- */
+function rules(){
+  if(!V) return [];
+  const btc=findP("BTC-USD"), au=findP("GC=F"), ag=findP("SI=F"), spx=findP("^GSPC");
+  const hy=findF("BAMLH0A0HYM2"), ccc=findF("BAMLH0A3HYC"), y10=findF("DGS10");
+  const R=[];
+  if(btc&&btc.fiyat!=null){const kq=store.get("kuantum",false), ok=btc.fiyat>63000&&kq;
+    R.push({k:"BTC'ye dönüş",now:fmt(btc.fiyat,0)+" $",th:"> 63.000 $ + kuantum adımı",state:ok?"ok":"no",lbl:ok?"Şartlar sağlandı":"Kapalı",act:ok?"Küçük tutarla (en fazla 200$) dönüş konuşulabilir":"BTC alma",hit:ok?"BTC dönüş şartları sağlandı: Olasılıklar sekmesine bak":null});}
+  if(au&&au.fiyat!=null) R.push({k:"Ons altın (yedek kasa)",now:fmt(au.fiyat,0)+" $",th:"destek 3.690 $",state:au.fiyat>=3690?"ok":"mid",lbl:au.fiyat>=3690?"Destek üstünde":"Destek altında",act:"Satış yok, yeni alım yok; elde tut",hit:null});
+  if(ag&&ag.fiyat!=null){const s=ag.fiyat>=55?["ok","2. kg satış","2. kg gümüşü sat"]:ag.fiyat>=48?["ok","1. kg satış","1 kg gümüşü sat"]:ag.fiyat<38?["no","Destek kırıldı","Haftalık kapanış 38$ altındaysa 1 kg sat"]:["mid","Bekle","Bir şey yapma"];
+    R.push({k:"Gümüş (ons)",now:fmt(ag.fiyat,2)+" $",th:"> 48 / > 55 / < 38",state:s[0],lbl:s[1],act:s[2],hit:s[0]!=="mid"?"Gümüş kuralı: "+s[2]:null});}
+  const ndx=findP("^NDX");
+  if(spx&&spx.fiyat!=null) R.push({k:"S&P 500 · Şatıroğlu eşiği",now:fmt(spx.fiyat,0),th:"> 7.300 (4s teyit)",state:spx.fiyat>7300?"ok":"mid",lbl:spx.fiyat>7300?"Kapanış üstünde":"Altında",act:"530$ VOO için Şatıroğlu'nun \"dönüş\" demesini bekle (son gün 5 Ocak)",hit:null});
+  if(ndx&&ndx.fiyat!=null) R.push({k:"Nasdaq 100 · Şatıroğlu eşiği",now:fmt(ndx.fiyat,0),th:"> 27.500",state:ndx.fiyat>27500?"ok":"mid",lbl:ndx.fiyat>27500?"Kapanış üstünde":"Altında",act:"İki 4 saatlik mum üstünde kalması teyit sayılır",hit:null});
+  if(hy&&hy.deger!=null&&ccc&&ccc.deger!=null){
+    const kapali=(hy.h1!=null&&hy.h1>25)||(ccc.h1!=null&&ccc.h1>100)||ccc.deger>16;
+    R.push({k:"Kredi kapısı (tek hisse)",now:`HY ${fmt(hy.deger)} (${sign(hy.h1,0," bp")}) · CCC ${fmt(ccc.deger)} (${sign(ccc.h1,0," bp")})`,th:"HY ≤ +25bp/hf · CCC ≤ +100bp/hf, < 16",state:kapali?"no":"ok",lbl:kapali?"Kapalı":"Açık",act:kapali?"Tek hisse alımlarını 1 hafta ertele (VOO devam)":"Tek hisse alımı yapılabilir",hit:kapali?"Kredi kapısı kapandı: tek hisse alımı yok":null});
+  }
+  if(y10&&y10.deger!=null) R.push({k:"10 yıllık faiz",now:fmt(y10.deger)+" %",th:"< 4,80 %",state:y10.deger<4.8?"ok":"mid",lbl:y10.deger<4.8?"Altında":"Üstünde",act:"Altın ve teknoloji için rahatlama işareti",hit:null});
+  return R;
+}
+function trigHits(){ return rules().map(r=>r.hit).filter(Boolean); }
+function renderTrig(){
+  const tb=document.getElementById("trigBody");
+  const R=rules();
+  tb.innerHTML=R.length?R.map(r=>`<tr><td><b>${r.k}</b></td><td class="num">${r.now}</td><td class="num note">${r.th}</td><td><span class="pill ${r.state}">${r.lbl}</span></td><td>${r.act}</td></tr>`).join(""):`<tr><td class="note">Veri yok.</td></tr>`;
+  renderSemi();
+}
+function renderSemi(){
+  const y10=findF("DGS10"), hy=findF("BAMLH0A0HYM2"), ccc=findF("BAMLH0A3HYC");
+  const fed=store.get("fedCut",false); document.getElementById("fedCut").checked=fed;
+  const two=s=>s&&s.seri&&s.seri.length>10 ? s.seri[s.seri.length-1][1] < s.seri[s.seri.length-11][1] : null;
+  const g1=y10&&y10.deger!=null ? y10.deger<4.8 : null;
+  const g2=(two(hy)&&two(ccc));
+  const items=[["10 yıllık faiz %4,80 altında",g1,y10?fmt(y10.deger)+" %":"—"],["HY ve CCC spread 2 haftadır düşüşte",g2,hy&&ccc?`HY ${fmt(hy.deger)} · CCC ${fmt(ccc.deger)}`:"—"],["Fed faiz indirimine başladı",fed,fed?"Evet":"Hayır"]];
+  const n=items.filter(i=>i[1]).length;
+  document.getElementById("semiBody").innerHTML=items.map(i=>`<tr><td>${i[0]}</td><td class="num">${i[2]}</td><td><span class="pill ${i[1]?"ok":"no"}">${i[1]?"Olumlu":"Olumsuz"}</span></td></tr>`).join("")+
+    `<tr><td><b>Sonuç: ${n}/3</b></td><td></td><td><span class="pill ${n>=2?"ok":"no"}">${n>=3?"SMH/SOXX en fazla 400$":n===2?"SMH/SOXX en fazla 200$":"Giriş yok"}</span></td></tr>`;
+}
+document.getElementById("fedCut").onchange=e=>{store.set("fedCut",e.target.checked);renderSemi();if(typeof renderOlas==="function")renderOlas();};
+
+/* ---------------- PİYASA ---------------- */
+let mktKey="d1";
+function spark(seri,w=70,h=24){
+  if(!seri||seri.length<2) return "";
+  const v=seri.map(x=>x[1]), mn=Math.min(...v), mx=Math.max(...v), r=mx-mn||1;
+  const pts=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-2-(y-mn)/r*(h-4)).toFixed(1)}`).join(" ");
+  const c=v[v.length-1]>=v[0]?"rgb(var(--pos))":"rgb(var(--neg))";
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${c}" stroke-width="1.5" points="${pts}"/></svg>`;
+}
+function renderMkt(){
+  const g=document.getElementById("mktGrid");
+  if(!V){g.innerHTML=`<div class="card note">Veri yok.</div>`;return;}
+  let html="";
+  for(const [grup,rows] of Object.entries(V.piyasa)){
+    html+=`<div class="card"><h3>${grup}</h3><table class="mkt">`+rows.map(r=>`<tr><td class="name">${r.ad}</td><td>${spark(r.seri)}</td><td class="num">${fmt(r.fiyat,r.fiyat>1000?0:2)}</td><td class="num ${cls(r[mktKey])}">${sign(r[mktKey])}</td></tr>`).join("")+`</table></div>`;
+  }
+  const lbl={d1:"1 gün",h1:"1 hafta",a1:"1 ay"}[mktKey];
+  for(const [grup,rows] of Object.entries(V.fred)){
+    html+=`<div class="card"><h3>${grup} <span style="text-transform:none;letter-spacing:0">· değişim baz puan</span></h3><table class="mkt">`+rows.map(r=>`<tr><td class="name">${r.ad}</td><td>${spark(r.seri)}</td><td class="num">${fmt(r.deger)}%</td><td class="num ${grup.startsWith("Kredi")?cls(-(r[mktKey]||0)):cls(r[mktKey])}">${sign(r[mktKey],1," bp")}</td></tr>`).join("")+`</table></div>`;
+  }
+  g.innerHTML=html;
+}
+document.querySelectorAll("#mktSeg button").forEach(b=>b.onclick=()=>{mktKey=b.dataset.k;document.querySelectorAll("#mktSeg button").forEach(x=>x.classList.toggle("on",x===b));renderMkt();});
+
+/* ---------------- AKIŞ ---------------- */
+let win=store.get("win",20), set=store.get("set","sektor");
+function flowList(){ if(!V) return []; return Object.entries(V.akis).filter(([t,a])=>set==="tema"?a.tema:!a.tema).map(([t,a])=>({t,...a})); }
+function renderFlow(){
+  const L=flowList();
+  document.querySelectorAll("#winSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.w===win));
+  document.querySelectorAll("#setSeg button").forEach(b=>b.classList.toggle("on",b.dataset.s===set));
+  if(!L.length){document.getElementById("heat").innerHTML=`<tr><td class="note">Veri yok.</td></tr>`;return;}
+  const anyEst=L.some(e=>e.satirlar.slice(-win).some(r=>r.y==="tahmini"));
+  const anyReal=L.some(e=>e.satirlar.slice(-win).some(r=>r.y==="pay"));
+  document.getElementById("flowNote").innerHTML=anyEst
+    ? `<b>Not:</b> ${anyReal?"Bazı günler":"Bu dönemdeki akışlar"} <b>hacim yöntemiyle tahmini</b> (kapanışın gün içi aralıktaki yeri × dolar hacmi). Bu, alım-satım baskısını gösterir; gerçek fon giriş-çıkışı değildir. Program her gün çalıştıkça ETF pay sayıları kaydedilir ve o günler <b>gerçek akış</b> (pay sayısı değişimi × fiyat) olarak gösterilir. Gerçek akış hücreleri altı çizili.`
+    : `Bu dönemdeki tüm akışlar ETF pay sayısı değişiminden hesaplandı (gerçek akışa yakın).`;
+  const sums=L.map(e=>{const s=e.satirlar.slice(-win);return {...e,sum:s.reduce((a,r)=>a+r.a,0),pc:s.reduce((a,r)=>a*(1+(r.p||0)/100),1)*100-100};}).sort((a,b)=>b.sum-a.sum);
+  const total=sums.reduce((a,e)=>a+e.sum,0), top=sums[0], bot=sums[sums.length-1];
+  const lastDays=L[0].satirlar.slice(-win);
+  document.getElementById("flowCards").innerHTML=`
+    <div class="card kpi"><div class="lbl">${win} günlük net akış (${set==="tema"?"temalar":"11 sektör"})</div><div class="val ${cls(total)}">${sign(total,0," M$")}</div><div class="note">${trDate(lastDays[0].g)} – ${trDate(lastDays[lastDays.length-1].g)}</div></div>
+    <div class="card kpi"><div class="lbl">En çok giren</div><div class="val up" style="font-size:18px">${top.ad}</div><div class="note">${top.t} · ${sign(top.sum,0," M$")}</div></div>
+    <div class="card kpi"><div class="lbl">En çok çıkan</div><div class="val dn" style="font-size:18px">${bot.ad}</div><div class="note">${bot.t} · ${sign(bot.sum,0," M$")}</div></div>`;
+  document.getElementById("rank").innerHTML=sums.map((e,i)=>`<div class="chip" style="background:${e.sum>=0?"rgba(var(--pos),.10)":"rgba(var(--neg),.10)"}"><span class="note">${i+1}.</span> <b>${e.t}</b><span class="note">${e.ad}</span><div class="${cls(e.sum)}">${sign(e.sum,0," M$")}</div><div class="note">fiyat ${sign(e.pc,1)}</div></div>`).join("");
+  renderBars(sums);
+  // ısı haritası
+  const days=[...L[0].satirlar.slice(-win)].reverse().map(r=>r.g);
+  const maxAbs={}; L.forEach(e=>{maxAbs[e.t]=Math.max(1,...e.satirlar.slice(-win).map(r=>Math.abs(r.a)));});
+  let h=`<thead><tr><th class="dt" rowspan="2">Tarih</th>${L.map(e=>`<th colspan="2">${e.ad}<br><b>${e.t}</b></th>`).join("")}</tr><tr>${L.map(()=>`<th class="note">Akış</th><th class="note">%</th>`).join("")}</tr></thead><tbody>`;
+  days.forEach(d=>{
+    h+=`<tr><td class="dt">${trDate(d)}</td>`;
+    L.forEach(e=>{const r=e.satirlar.find(x=>x.g===d);
+      if(!r){h+=`<td class="c">—</td><td class="pc">—</td>`;return;}
+      const a=Math.min(1,Math.abs(r.a)/maxAbs[e.t]), bg=r.a>=0?`rgba(var(--pos),${(.08+a*.5).toFixed(2)})`:`rgba(var(--neg),${(.08+a*.5).toFixed(2)})`;
+      h+=`<td class="c ${r.y==="tahmini"?"est":""}" style="background:${bg};${r.y==="pay"?"text-decoration:underline":""}">${sign(r.a,1,"")}</td><td class="pc ${cls(r.p)}">${sign(r.p,2,"")}</td>`;});
+    h+=`</tr>`;
+  });
+  document.getElementById("heat").innerHTML=h+"</tbody>";
+}
+function renderBars(sums){
+  document.getElementById("barTitle").textContent=`${win} günlük toplam net akış (milyon $)`;
+  const W=Math.max(520,(document.getElementById("bars").clientWidth||900)-4), rowH=24, H=sums.length*rowH+10, lab=170, mid=lab+(W-lab-70)/2;
+  const mx=Math.max(1,...sums.map(e=>Math.abs(e.sum))), half=(W-lab-70)/2;
+  let s=`<svg width="${W}" height="${H}"><line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--line)"/>`;
+  sums.forEach((e,i)=>{const y=i*rowH+5, w=Math.abs(e.sum)/mx*half, x=e.sum>=0?mid:mid-w;
+    s+=`<text x="0" y="${y+15}">${e.t} · ${e.ad}</text><rect x="${x}" y="${y+3}" width="${Math.max(1,w)}" height="${rowH-8}" rx="3" fill="${e.sum>=0?"rgb(var(--pos))":"rgb(var(--neg))"}" opacity=".85"/>
+    <text x="${e.sum>=0?x+w+6:x-6}" y="${y+15}" text-anchor="${e.sum>=0?"start":"end"}">${sign(e.sum,0,"")}</text>`;});
+  document.getElementById("bars").innerHTML=s+"</svg>";
+}
+document.querySelectorAll("#winSeg button").forEach(b=>b.onclick=()=>{win=+b.dataset.w;store.set("win",win);renderFlow();});
+document.querySelectorAll("#setSeg button").forEach(b=>b.onclick=()=>{set=b.dataset.s;store.set("set",set);renderFlow();});
+
+/* ---------------- OLASILIKLAR ---------------- */
+const VARLIK_AD={voo:"VOO",qqq:"QQQ",smh:"SMH",altin:"Altın",gumus:"Gümüş",btc:"Bitcoin",tlt:"TLT"};
+const HABER_KURAL=[
+ {ad:"Şahin Fed / faiz artırımı",re:/(faiz artır|faizi artır|şahin|sıkılaştır|hawkish|rate hike|hike rates|raise rates|tightening)/,e:{altin:-1,gumus:-1,qqq:-1,smh:-1,tlt:-1,btc:-1,voo:-.5},n:"Yüksek faiz, getiri vermeyen altını ve geleceğe dönük değerlenen teknoloji hisselerini baskılar."},
+ {ad:"Güvercin Fed / faiz indirimi",re:/(faiz indir|faizi indir|güvercin|parasal gevşe|dovish|rate cut|cut rates|easing)/,e:{altin:1,gumus:1,qqq:1,smh:1,tlt:1,btc:1,voo:.5},n:"Faiz indirimi beklentisi hem tahvili hem altını hem de teknoloji hisselerini destekler."},
+ {ad:"Zayıf istihdam",re:/((istihdam|bordro)[^.]{0,80}(azal|düş|beklentinin altında|beklentilerin altında|zayıf|geriledi)|payrolls?[^.]{0,50}(fell|miss|weak|declin|unexpected(ly)? (drop|loss|lost))|lost jobs|jobs? loss|işsizlik[^.]{0,30}(yüksel|arttı))/,e:{altin:1,gumus:.5,tlt:1,qqq:.5,voo:-.5},n:"Zayıf iş piyasası faiz beklentisini düşürür (tahvil ve altın lehine); ama ekonomi yavaşlıyor sinyali hisseler için risk."},
+ {ad:"Güçlü istihdam",re:/((istihdam|bordro)[^.]{0,80}(beklentinin üzerinde|beklentilerin üzerinde|güçlü|sert art)|payrolls?[^.]{0,50}(beat|surge|strong|jump|blowout))/,e:{altin:-1,gumus:-.5,tlt:-1,qqq:-.5},n:"Güçlü iş piyasası faiz artırımı ihtimalini büyütür."},
+ {ad:"Enflasyon yüksek",re:/(enflasyon[^.]{0,50}(yüksel|arttı|beklentinin üzerinde|beklentilerin üzerinde|yapışkan|inatçı)|(hot|sticky|hotter|higher)[- ](than[- ]expected )?inflation|(cpi|pce)[^.]{0,40}(beat|hotter|rose more|above))/,e:{tlt:-1,qqq:-1,smh:-1,voo:-.5,altin:-.5},n:"Yüksek enflasyon Fed'i daha uzun süre sıkı tutar; tahvil ve teknoloji en çok etkilenir."},
+ {ad:"Enflasyon düşük",re:/(enflasyon[^.]{0,50}(geriledi|düştü|beklentinin altında|beklentilerin altında|yavaşla)|(cool|soft|lower)(er|ing)?[- ](than[- ]expected )?inflation|ücret artış[^.]{0,40}(yavaşla|beklentinin altında|beklenti altında))/,e:{tlt:1,qqq:1,smh:.5,voo:.5,altin:.5},n:"Enflasyonun yavaşlaması faiz baskısını azaltır."},
+ {ad:"Dolar güçleniyor",re:/((dolar|dxy)[^.]{0,40}(güçlen|yüksel|zirve|rekor|arttı)|dollar[^.]{0,25}(rall|strength|high|jump|gain|surge))/,e:{altin:-1,gumus:-1,btc:-.5},n:"Güçlü dolar dolarla fiyatlanan altın ve gümüşü baskılar."},
+ {ad:"Dolar zayıflıyor",re:/((dolar|dxy)[^.]{0,40}(zayıf|geriledi|düştü|değer kaybet)|dollar[^.]{0,25}(weak|fell|slid|drop|slump))/,e:{altin:1,gumus:1,btc:.5},n:"Zayıf dolar emtiaları destekler."},
+ {ad:"Tahvil faizleri yükseliyor",re:/((tahvil faiz|getiri)[^.]{0,40}(yüksel|arttı|sıçra)|yields?[^.]{0,25}(rise|rose|jump|climb|surge|spike))/,e:{altin:-1,gumus:-.5,qqq:-1,smh:-1,tlt:-1},n:"Faiz yükselince altının fırsat maliyeti artar, teknoloji değerlemeleri düşer."},
+ {ad:"Tahvil faizleri düşüyor",re:/((tahvil faiz|getiri)[^.]{0,40}(düş|geriledi|indi)|yields?[^.]{0,25}(fall|fell|drop|declin|slid|ease))/,e:{altin:1,gumus:.5,qqq:1,smh:.5,tlt:1},n:"Faizlerin düşmesi altın, tahvil ve teknoloji için olumlu."},
+ {ad:"Kredi riski artıyor",re:/(spread[^.]{0,40}(açıl|genişle|yüksel|arttı)|spreads?[^.]{0,20}widen|kredi riski|temerrüt|default|cds[^.]{0,30}(yüksel|rise|jump))/,e:{voo:-1,qqq:-1,smh:-1,btc:-.5,altin:.5},n:"Kredi primleri açılınca şirketlerin borçlanması zorlaşır; genelde hisse düşüşlerinin öncüsüdür."},
+ {ad:"Jeopolitik gerilim",re:/(savaş|saldırı|füze|hürmüz|hormuz|iran|jeopolitik|geopolitic|missile|airstrike|shot down|düşürül)/,e:{altin:1,gumus:.5,voo:-.5,btc:-.5},n:"Belirsizlik güvenli limana (altın) talebi artırır, riskli varlıkları baskılar."},
+ {ad:"Yapay zekâ harcaması güçlü",re:/((yapay zek[^.]{0,40}|veri merkez[^.]{0,30})(harcama|yatırım|talep)[^.]{0,40}(art|büyü|hızlan|güçlü)|capex[^.]{0,25}(rais|increas|boost|surge)|darboğaz)/,e:{smh:1,qqq:.5},n:"Altyapı harcamasının artması çip ve ağ şirketlerinin gelirini büyütür."},
+ {ad:"Yapay zekâ talebinde şüphe",re:/(openai[^.]{0,80}(hedef|gelir|revenue)[^.]{0,60}(altında|geride|zorlan|stall|short|miss|behind)|ai[^.]{0,30}(bubble|slowdown|payoff fear)|(yapay zek|ai)[^.]{0,40}(balon|yavaşla|endişe))/,e:{smh:-1.5,qqq:-1},n:"Yapay zekâ gelirlerinde hayal kırıklığı, altyapı harcamalarının yavaşlayacağı endişesini doğurur."},
+ {ad:"Kuantum / şifreleme riski",re:/(kuantum|quantum)/,e:{btc:-1},n:"Kuantum bilgisayarların şifrelemeyi kırabileceği endişesi kriptoyu baskılıyor."},
+ {ad:"Altına kurumsal talep",re:/(merkez bankalar[^.]{0,40}altın al|altın[^.]{0,20}etf[^.]{0,30}(giriş|alım)|gold[^.]{0,20}(etf )?inflow|central banks?[^.]{0,30}(buy|bought) gold)/,e:{altin:1,gumus:.5},n:"Merkez bankası ve ETF alımları altına kalıcı talep yaratır."},
+ {ad:"Petrol yükseliyor",re:/(petrol[^.]{0,40}(yüksel|arttı|fırla)|(oil|crude)[^.]{0,25}(jump|surge|rall|rise|spike))/,e:{tlt:-.5,altin:.5,voo:-.5},n:"Petrol enflasyon beklentisini yükseltir."},
+ {ad:"Bilanço / beklenti üstü",re:/(beklentilerin üzerinde gel|beklentiyi aştı|rekor gelir|record revenue|beat estimates|tops estimates|raised guidance|rehberliği yükselt)/,e:{voo:.5,qqq:.5},n:"Güçlü şirket sonuçları endeksleri destekler."},
+ {ad:"Satış dalgası / panik",re:/(sert düş|çöküş|panik|satış dalgası|selloff|sell-off|rout|plunge|tumble|liquidation|tasfiye)/,e:{voo:-.5,qqq:-.5,btc:-.5},n:"Geniş çaplı satış kısa vadede risk iştahını azaltır."}
+];
+function haberAnaliz(metin){
+  const t=(String(metin).toLowerCase()+" \n "+String(metin).toLocaleLowerCase("tr"));
+  const es=[], skor={};
+  HABER_KURAL.forEach(k=>{ if(k.re.test(t)){ es.push(k); for(const [a,v] of Object.entries(k.e)) skor[a]=(skor[a]||0)+v; } });
+  return {es,skor};
+}
+const benimHaber=()=>store.get("haberlerim",[]);
+function tumHaberler(){
+  const L=benimHaber().map(h=>({kaynak:"Yapıştırdığın haber",baslik:h.metin.split("\n")[0].slice(0,160),metin:h.metin,tarih:h.tarih,agirlik:1,id:h.id}));
+  if(V&&V.haberler) V.haberler.forEach(h=>L.push(h));
+  return L.map(h=>({...h,an:haberAnaliz(h.baslik+" \n "+(h.metin||""))}));
+}
+function haberEgilim(){
+  const sinir=Date.now()-7*864e5, top={};
+  tumHaberler().forEach(h=>{ const ts=h.tarih?new Date(h.tarih.replace(" ","T")).getTime():Date.now(); if(ts<sinir) return;
+    for(const [a,v] of Object.entries(h.an.skor)) top[a]=(top[a]||0)+v*(h.agirlik||.5); });
+  return top;
+}
+function semiSayisi(){
+  const y10=findF("DGS10"), hy=findF("BAMLH0A0HYM2"), ccc=findF("BAMLH0A3HYC");
+  const two=s=>s&&s.seri&&s.seri.length>10 ? s.seri[s.seri.length-1][1] < s.seri[s.seri.length-11][1] : false;
+  return [y10&&y10.deger!=null&&y10.deger<4.8, two(hy)&&two(ccc), store.get("fedCut",false)].filter(Boolean).length;
+}
+function planKurali(k,fiyat){
+  if(k==="btc"){ const ok=(fiyat||0)>63000&&store.get("kuantum",false); return ok?{tip:"plan",m:"Dönüş şartları sağlandı: en fazla 200$ ile konuşulabilir"}:{tip:"blok",m:"Kuralımız: kuantuma dayanıklılıkta somut adım + 63.000$ üstü olmadan alım yok"}; }
+  if(k==="smh"){ const n=semiSayisi(); return n>=2?{tip:"plan",m:`Yarı iletken kapısı açık (${n}/3): en fazla ${n>=3?400:200}$`}:{tip:"blok",m:`Yarı iletken kapısı kapalı (${n}/3): 10Y < %4,80, spread düşüşü, Fed indirimi şartları sağlanmıyor`}; }
+  if(k==="voo") return {tip:"plan",m:"Ana plan: takvimdeki tarihlerde limit emirle düzenli alım sürer. Bu hüküm takvim DIŞI ek alım içindir"};
+  if(k==="qqq") return {tip:"dis",m:"Plan VOO ağırlıklı; QQQ'ya yeni alım planda yok"};
+  if(k==="altin") return {tip:"dis",m:"Altın yedek kasa: eldekini tut, yeni alım planda yok"};
+  if(k==="gumus") return {tip:"dis",m:"Gümüş: yeni alım yok; 48$ üstünde 1 kg satış kuralı geçerli"};
+  if(k==="tlt") return {tip:"dis",m:"Tahvil planda yok; sadece bilgi amaçlı (faiz yönünü okumak için)"};
+  return {tip:"dis",m:""};
+}
+function hukum(a,eg){
+  const pk=planKurali(a.k,a.fiyat), h=eg[a.k]||0, neden=[];
+  const fark=a.p13-a.taban13;
+  neden.push(`Geçmişte bu koşullarda 3 ayda yükselme oranı <b>%${a.p13}</b> (tüm dönem ortalaması %${a.taban13}${fark?`, ${fark>0?"+":""}${fark} puan`:""}).`);
+  if(a.risk13>=20) neden.push(`3 ayda %10'dan fazla düşüş görülme oranı yüksek: <b>%${a.risk13}</b>.`);
+  if(Math.abs(h)>=1) neden.push(`Son 7 günün haberleri ${h>0?"<span class=up>olumlu</span>":"<span class=dn>olumsuz</span>"} (${h>0?"+":""}${fmt(h,1)}).`);
+  neden.push(pk.m);
+  let s;
+  if(pk.tip==="blok") s="no";
+  else if(a.p13>=60&&a.risk13<=20&&h>-1.5&&fark>=-3) s="ok";
+  else if(a.p13<45||a.risk13>=30||h<=-2.5) s="no";
+  else s="mid";
+  const lbl={ok:"Alınabilir",mid:"Bekle / izle",no:pk.tip==="blok"?"Bulaşma (kural)":"Bulaşma"}[s];
+  return {s,lbl,neden,pk,h};
+}
+function renderOlas(){
+  const O=V&&V.olasilik;
+  const demoEl=document.getElementById("olasDemo");
+  if(!O){ document.getElementById("olasCards").innerHTML=`<div class="card note">Olasılık verisi yok. <b>guncelle</b> dosyasını çalıştır (ilk sefer 20 yıllık veri çekildiği için 1-2 dakika daha uzun sürer).</div>`; renderHaber(); renderSeviye(); return; }
+  demoEl.innerHTML=O.demo?`<div class="banner warn">Bu sayfadaki olasılıklar şu an <b>örnek veriden</b> hesaplandı; gerçek değil.</div>`:"";
+  // rejim
+  const R=O.rejim, ac={dxy:"Dolar güçlenirse altın ve gümüş baskılanır",y10:"Faiz yükselirse altın ve teknoloji baskılanır",vix:"25 üstü korku bölgesi",kredi:"Düşüş = kredi koşulları bozuluyor",petrol:"Yükseliş = enflasyon baskısı"};
+  document.getElementById("rejim").innerHTML=Object.entries(R).map(([k,r])=>{
+    const d=r.deg4, kotu=k==="kredi"?d<0:d>0;
+    return `<div class="card kpi"><div class="lbl">${r.ad}</div><div class="val">${k==="kredi"?fmt(r.deger,3):fmt(r.deger,2)}${k==="y10"?" %":""}</div>
+      <div class="${d==null?"":kotu?"dn":"up"}">${d==null?"—":(d>0?"+":"")+fmt(d,2)+(k==="y10"?" puan":" %")} <span class="note">4 hafta</span></div><div class="note">${ac[k]}</div></div>`;}).join("");
+  // kartlar
+  const eg=haberEgilim(), gruplar={ok:[],mid:[],no:[]};
+  const kartlar=O.varliklar.map(a=>{
+    if(a.hata) return `<div class="ocard"><div class="ad">${a.ad}</div><div class="note">${a.hata}</div></div>`;
+    const H=hukum(a,eg); gruplar[H.s].push({a,H});
+    const renk=a.p13>=60?"rgb(var(--pos))":a.p13<45?"rgb(var(--neg))":"var(--warn)";
+    return `<div class="ocard ${H.s}"><div class="hd"><div><div class="ad">${a.ad}</div><div class="note">${a.t} · ${fmt(a.fiyat,a.fiyat>1000?0:2)}</div></div><span class="pill ${H.s}">${H.lbl}</span></div>
+      <div style="margin-top:10px" class="note">3 ay sonra daha yüksek olma ihtimali (geçmiş benzer dönemler)</div>
+      <div class="big" style="color:${renk}">%${a.p13}</div>
+      <div class="pbar" title="Siyah çizgi: tüm dönem ortalaması"><i style="width:${a.p13}%;background:${renk}"></i><b style="left:${a.taban13}%"></b></div>
+      <div class="note">Siyah çizgi tüm dönem ortalaması: %${a.taban13}</div>
+      <div class="mini"><div>1 ay yükseliş<b>%${a.p4}</b></div><div>3 ay medyan<b class="${cls(a.med13)}">${sign(a.med13,1)}</b></div><div>%10+ düşüş<b>%${a.risk13}</b></div><div>%10+ yükseliş<b>%${a.firsat13}</b></div></div>
+      <ul class="kos">${a.kosullar.map(c=>`<li class="${c.kullanildi?"":"off"}"><span class="note">${c.ad}</span><span>${c.durum}</span></li>`).join("")}</ul>
+      <div class="note">${a.n} benzer hafta (yaklaşık ${a.bagimsiz} bağımsız dönem) · ${a.donem}${a.dusen.length?` · örnek az olduğu için hesaba katılmadı: ${a.dusen.join(", ")}`:""}</div>
+      <ul class="why">${H.neden.map(n=>`<li>${n}</li>`).join("")}</ul></div>`;
+  });
+  document.getElementById("olasCards").innerHTML=kartlar.join("");
+  const liste=(g,b,c)=>`<div class="card" style="border-left:4px solid ${c}"><b class="t">${b}</b>${g.length?`<ul>${g.map(x=>`<li><b>${x.a.ad}</b> <span class="note">· %${x.a.p13} · ${x.H.pk.tip==="blok"?"kural kapalı":x.H.pk.tip==="dis"?"planda yok":"planda"}</span></li>`).join("")}</ul>`:`<div class="note">Yok</div>`}</div>`;
+  document.getElementById("hukumList").innerHTML=liste(gruplar.ok,"Alınabilir","rgb(var(--pos))")+liste(gruplar.mid,"Bekle / izle","var(--warn)")+liste(gruplar.no,"Bulaşma","rgb(var(--neg))");
+  // ilişkiler
+  const kbar=k=>k==null?"":`<span class="kor"><i style="${k>=0?`left:50%;width:${k*50}%`:`left:${50+k*50}%;width:${-k*50}%`};background:${k>=0?"rgb(var(--pos))":"rgb(var(--neg))"}"></i></span>`;
+  document.getElementById("iliskiBody").innerHTML=O.iliskiler.map(r=>{
+    const k=r.kor_52, gecerli=k==null?["mid","Veri az"]:(Math.sign(k)===Math.sign(r.beklenen)&&Math.abs(k)>=0.2)?["ok","Geçerli"]:(Math.abs(k)<0.2?["mid","Zayıfladı"]:["no","Tersine döndü"]);
+    let etki="—";
+    if(r.sur_deg4!=null){ const yon=r.sur_deg4>0?"yükseldi":"düştü";
+      const hedefYon=r.etki==null?null:r.etki>0?"yukarı itiyor":"aşağı bastırıyor";
+      etki=`${r.sur_ad} 4 haftada ${(r.sur_deg4>0?"+":"")+fmt(r.sur_deg4,2)} ${r.birim==="puan"?"puan":"%"} ${yon}${hedefYon?` → <b class="${r.etki>0?"up":"dn"}">${r.hed_ad}'ı ${hedefYon}</b>`:` → etkisi şu an belirsiz`}`; }
+    return `<tr><td><b>${r.baslik}</b><div class="note">${r.aciklama}</div></td><td class="num">${fmt(r.kor_tum,2)}${kbar(r.kor_tum)}</td><td class="num">${fmt(r.kor_52,2)}${kbar(r.kor_52)}</td><td><span class="pill ${gecerli[0]}">${gecerli[1]}</span></td><td>${etki}</td></tr>`;}).join("");
+  renderHaber(); renderSeviye();
+}
+function renderHaber(){
+  const eg=haberEgilim();
+  document.getElementById("haberEgilim").innerHTML=Object.keys(VARLIK_AD).map(k=>{const v=eg[k]||0;
+    return `<div class="card kpi"><div class="lbl">${VARLIK_AD[k]} · 7 günlük haber eğilimi</div><div class="val ${cls(v)}">${v>0?"+":""}${fmt(v,1)}</div><div class="note">${v>=1?"Haberler destekliyor":v<=-1?"Haberler baskılıyor":"Nötr"}</div></div>`;}).join("");
+  const L=tumHaberler().filter(h=>h.an.es.length).sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||""));
+  const esc=x=>String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("haberList").innerHTML=`<h3>Analiz edilen haberler (${L.length})</h3>`+(L.length?L.slice(0,40).map(h=>{
+    const etiket=Object.entries(h.an.skor).filter(([,v])=>v).map(([a,v])=>`<span class="tag ${v>0?"p":"n"}">${VARLIK_AD[a]} ${v>0?"↑":"↓"}</span>`).join("");
+    return `<div class="hb"><div>${h.url?`<a href="${esc(h.url)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(h.baslik)}</a>`:esc(h.baslik)} ${h.id?`<button class="btn" data-sil="${h.id}" style="padding:1px 7px;font-size:11px">sil</button>`:""}</div>
+      <div class="note">${esc(h.kaynak)} · ${esc(h.tarih)}</div><div>${etiket}</div>
+      <ul class="why">${h.an.es.map(k=>`<li><b>${k.ad}:</b> ${k.n}</li>`).join("")}</ul></div>`;}).join(""):`<div class="note">Henüz piyasa etkisi bulunan haber yok. Yukarıdaki kutuya bir haber yapıştır.</div>`);
+  document.querySelectorAll("[data-sil]").forEach(b=>b.onclick=()=>{store.set("haberlerim",benimHaber().filter(h=>h.id!==b.dataset.sil));renderOlas();});
+}
+const SEVIYE=[
+ {kim:"Tunç Şatıroğlu",ad:"S&P 500",t:"^GSPC",sv:7300,yon:"ust",m:"Üstünde iki 4 saatlik mum: yükseliş teyidi"},
+ {kim:"Tunç Şatıroğlu",ad:"Nasdaq 100",t:"^NDX",sv:27500,yon:"ust",m:"Üstünde kalırsa dönüş teyidi"},
+ {kim:"Tunç Şatıroğlu",ad:"Bitcoin",t:"BTC-USD",sv:46500,yon:"ust",m:"15 dakikalıkta geçilmeden tepki alımı yok"},
+ {kim:"Tunç Şatıroğlu",ad:"Bitcoin",t:"BTC-USD",sv:49000,yon:"ust",m:"2 saatlik grafikte onay seviyesi"},
+ {kim:"Tunç Şatıroğlu",ad:"Ons altın",t:"GC=F",sv:3690,yon:"alt",m:"Destek; altında kapanış düşüşü derinleştirebilir"},
+ {kim:"Tunç Şatıroğlu",ad:"Ons gümüş",t:"SI=F",sv:45,yon:"ust",m:"Üstüne çıkış güçlenme işareti"},
+ {kim:"Bolfinans",ad:"S&P 500",t:"^GSPC",sv:7350,yon:"ust",m:"Üstü alım için daha rahat bölge"},
+ {kim:"Bolfinans",ad:"Nasdaq 100",t:"^NDX",sv:26250,yon:"alt",m:"Kritik destek"},
+ {kim:"Bolfinans",ad:"Nasdaq 100",t:"^NDX",sv:25000,yon:"alt",m:"Derin düşüş senaryosu"},
+ {kim:"Bolfinans",ad:"Nasdaq 100",t:"^NDX",sv:29000,yon:"ust",m:"Yukarı hedef"},
+ {kim:"Bolfinans",ad:"Bitcoin",t:"BTC-USD",sv:42000,yon:"alt",m:"M formasyonu hedefi"},
+ {kim:"Bolfinans",ad:"ABD 10 yıllık faiz",f:"DGS10",sv:4.80,yon:"alt",m:"Altına inerse altın ve teknoloji rahatlar",ters:true},
+ {kim:"Selcoin",ad:"Bitcoin",t:"BTC-USD",sv:62000,yon:"ust",m:"Geri alınması gereken seviye"}
+];
+function renderSeviye(){
+  document.getElementById("seviyeBody").innerHTML=SEVIYE.map(s=>{
+    const r=s.f?findF(s.f):findP(s.t), v=r?(s.f?r.deger:r.fiyat):null;
+    if(v==null) return `<tr><td>${s.kim}</td><td>${s.ad}</td><td class="num">${fmt(s.sv,s.sv<100?2:0)}</td><td class="num">—</td><td>—</td><td>${s.m}</td></tr>`;
+    const uz=(v/s.sv-1)*100, ust=v>s.sv;
+    let st,l;
+    if(s.ters){ st=ust?"no":"ok"; l=ust?`Üstünde (${sign(uz,1)})`:"Altına indi"; }
+    else if(s.yon==="ust"){ st=ust?"ok":"mid"; l=ust?"Geçildi":`Altında (${sign(uz,1)} uzak)`; }
+    else { st=ust?"ok":"no"; l=ust?`Korunuyor (${sign(uz,1)} üstünde)`:"Kırıldı"; }
+    return `<tr><td>${s.kim}</td><td>${s.ad}</td><td class="num">${fmt(s.sv,s.sv<100?2:0)}</td><td class="num">${fmt(v,v<100?2:0)}</td><td><span class="pill ${st}">${l}</span></td><td>${s.m}</td></tr>`;}).join("");
+}
+document.getElementById("haberEkle").onclick=()=>{
+  const el=document.getElementById("haberIn"), m=el.value.trim(); if(m.length<15) return;
+  const n=istanbulNow(), L=benimHaber(); L.unshift({id:String(Date.now()),tarih:`${n.iso} ${n.time}`,metin:m}); store.set("haberlerim",L.slice(0,30));
+  el.value=""; renderOlas();
+};
+const kq=document.getElementById("kuantum"); kq.checked=store.get("kuantum",false); kq.onchange=()=>{store.set("kuantum",kq.checked);renderOlas();renderTrig();renderToday();};
+
+/* ---------------- başlat ---------------- */
+renderClock(); renderBanner(); renderHoldings(); renderPlan(); renderChecks(); renderTrig(); renderToday(); renderMkt(); renderFlow(); renderOlas();
+setInterval(renderClock,30000);
+window.addEventListener("resize",()=>{ if(document.getElementById("t-akis").classList.contains("on")) renderFlow(); });
+</script>
+</body>
+</html>
