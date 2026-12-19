@@ -2,7 +2,7 @@
  "_aciklama": "Yorumcunun kritik seviye tablosu. Yeni tablo gelince 'tarih', 'kaynak' ve aşağıdaki seviyeleri güncelle (ya da tabloyu Claude'a verip bu dosyayı yeniden yazdır). Kural türleri: ustunde = fiyat seviyenin üstündeyse alınabilir; altinda = değer seviyenin altındaysa olumlu (VIX gibi); geri_cekilme = seviye üstünde olsa da önce geri çekilme beklenir; aralik_bekle = iki seviye arasında alım yok.",
  "kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tarih": "2026-12-19",
- "kurallar_genel": "19 Aralık kripto yorumu: Kripto Nasdaq'ı takip ediyor; Noel'e kadar kısa hafta boyunca Nasdaq'ta yükseliş bekleniyor, geri çekilmeler Noel'e kadar alım fırsatı. Sonrası belirsiz, inat etme. Fed'den ocak ve mart faiz artışı bekleniyor. Seviye 4 saat üstünde kalınca alınır.",
+ "kurallar_genel": "19 Aralık Nasdaq yorumu: Perşembe-cuma yükselişi ayı piyasası içinde, ama günlükte 14 Ekim'den beri ilk kez Kaufman ortalamasının üstüne çıkıldı; yükselişin 28 Aralık / 4 Ocak civarına kadar sürmesi bekleniyor. Elinde varsa tut; 28.500-29.000 civarından aşağı dönerse oyalanma. Fed 27 Ocak ve 17 Mart'ta faiz artırır, dönüş en erken 28 Nisan / 2. çeyrek. Ocak'ta yapay zeka düzenlemesi riski.",
  "varliklar": [
   {
    "ad": "BIST 100",
@@ -21,17 +21,16 @@
    "ad": "Nasdaq 100",
    "yahoo": "^NDX",
    "tur": "ustunde",
-   "seviye": 26250,
+   "seviye": 27500,
    "destek": [
     26980,
-    26700,
-    26250
+    26700
    ],
    "direnc": [
-    27400,
-    27500
+    28500,
+    29000
    ],
-   "not": "27.400-27.500'den döndü. Geri çekilmede olası dönüş yerleri 26.980 ve 26.700 (Fibonacci, garantisi yok). 26.250 üstü kaldıkça alım yönlü."
+   "not": "Yükselişin sürmesi bekleniyor; hedef 28.500, belki 29.000. 31.000 beklenmiyor. Oralardan aşağı dönerse sat (kısa vadeli işlem için)."
   },
   {
    "ad": "S&P 500",
@@ -77,64 +76,72 @@
    "ad": "IGV (yazılım)",
    "yahoo": "IGV",
    "tur": "ustunde",
-   "seviye": 99,
+   "seviye": 102,
    "destek": [
-    98.5
+    102
    ],
-   "direnc": [],
-   "not": "Açılıştan sonra 99 üstünde kalıp yükselirse ya da geri çekilip dönerse alınır."
+   "direnc": [
+    106
+   ],
+   "not": "102 üstünde alınır; 106 yakın, geçilir diye tahmin ediyor."
   },
   {
    "ad": "SMH (yarı iletken)",
    "yahoo": "SMH",
    "tur": "ustunde",
-   "seviye": 445,
+   "seviye": 460,
    "destek": [
-    424
+    460
    ],
-   "direnc": [],
-   "not": "424 geçildi; bir parça geri çekilme ya da 445 üstü alım."
+   "direnc": [
+    496,
+    523
+   ],
+   "not": "Günlükte ortalamaya geldi, devam edebilir: 496, belki 523. Pazartesi Asya'da çip satışı olursa alım fırsatı."
   },
   {
    "ad": "SOXX (yarı iletken)",
    "yahoo": "SOXX",
-   "tur": "geri_cekilme",
+   "tur": "ustunde",
    "seviye": 139,
-   "destek": [],
+   "destek": [
+    139
+   ],
    "direnc": [],
-   "not": "139'da düşen kanalı zorluyor; önce geri çekilme görmek gerekir."
+   "not": "Düşen kanalı kırdı ve teyit aldı; yukarı devam edebilir. Pazartesi geri çekilme alım fırsatı."
   },
   {
    "ad": "CIBR (siber güvenlik)",
    "yahoo": "CIBR",
    "tur": "ustunde",
-   "seviye": 107,
+   "seviye": 112.5,
    "destek": [
-    104.5,
-    107
+    112.5
    ],
    "direnc": [],
-   "not": "Geri çekilmede 107 altına inmez ve dönerse alınır."
+   "not": "112,5 geçildi, yön yukarı."
   },
   {
    "ad": "IBB (biyoteknoloji)",
    "yahoo": "IBB",
-   "tur": "ustunde",
+   "tur": "yok",
    "seviye": 220,
-   "destek": [],
+   "destek": [
+    220
+   ],
    "direnc": [],
-   "not": "Yeni alım için 220 geçilmeli."
+   "not": "Yeni alım önerilmiyor (rotasyon). Elindekini 220 kırılmadıkça satma."
   },
   {
    "ad": "NASA (uzay ETF)",
    "yahoo": "NASA",
    "tur": "ustunde",
-   "seviye": 19.8,
+   "seviye": 19,
    "destek": [
     19
    ],
    "direnc": [],
-   "not": "19,80 hareketli ortalama geçilirse daha güçlü hareket."
+   "not": "19 üstünde alınır; uzay hisseleri toparlanıyor."
   },
   {
    "ad": "Bitcoin",
@@ -193,7 +200,7 @@
     101
    ],
    "direnc": [],
-   "not": "Şatıroğlu: 124 altı 100'e kadar yol var. 124 üstü kapanış = kırılan destek geri alındı."
+   "not": "Cuma sabahından itibaren al'a döndü; yarı iletken liderliğinde yükseliş bekleniyor."
   },
   {
    "ad": "Micron",
@@ -208,6 +215,20 @@
     852
    ],
    "not": "Şatıroğlu seviye vermedi; 790 kırılım desteği, 852 hedef (teknik analiz notları), 661 Metin Mutlu'nun desteği."
+  },
+  {
+   "ad": "DRAM (bellek ETF)",
+   "yahoo": "DRAM",
+   "tur": "ustunde",
+   "seviye": 39,
+   "destek": [
+    39
+   ],
+   "direnc": [
+    44,
+    46
+   ],
+   "not": "39 üstünde, al'a döndü; 46'ya yakın yerlere gidebilir. Bellek satışı geçici görülüyor."
   }
  ]
 }

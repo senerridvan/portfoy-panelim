@@ -930,7 +930,7 @@ const KANAL_SENIN={
   "GC=F":"Bolfinans 3.500–4.200 arasında alım yapmıyor.","SI=F":"Gümüş: güvence parasında, yeni alım yok.",
   "^NDX":"VOO alım şartı. 27.500 üstü kapanış = Bolfinans onayı.","^GSPC":"VOO alım şartı."
 };
-const KANAL_DURUM={alinabilir:["ok","Alınabilir"],sinirda:["mid","Sınırda"],geri_bekle:["mid","Seviye üstünde, geri çekilme bekle"],bekle:["no","Bekle"],veri_yok:["mid","Veri yok"]};
+const KANAL_DURUM={alinabilir:["ok","Alınabilir"],sinirda:["mid","Sınırda"],geri_bekle:["mid","Seviye üstünde, geri çekilme bekle"],bekle:["no","Bekle"],yeni_alim_yok:["no","Yeni alım önerilmiyor"],veri_yok:["mid","Veri yok"]};
 function kanalGrafik(v,w=300,h=110){
   const s=v.seri||[]; if(s.length<2) return "";
   const vals=s.map(x=>x[1]), lv=[v.seviye,...(v.destek||[]),...(v.direnc||[])].filter(x=>x!=null);
@@ -955,7 +955,7 @@ function renderKanal(){
   const L=K.varliklar||[], say=d=>L.filter(v=>v.durum===d).length;
   document.getElementById("kanalOzet").innerHTML=[["Alınabilir",say("alinabilir")],["Sınırda",say("sinirda")],["Geri çekilme bekle",say("geri_bekle")],["Bekle",say("bekle")]]
     .map(([a,b])=>`<div class="card kpi"><div class="lbl">${a}</div><div class="val">${b}</div></div>`).join("");
-  const sira={alinabilir:0,sinirda:1,geri_bekle:2,bekle:3,veri_yok:4};
+  const sira={alinabilir:0,sinirda:1,geri_bekle:2,bekle:3,yeni_alim_yok:4,veri_yok:5};
   document.getElementById("kanalKart").innerHTML=[...L].sort((a,b)=>sira[a.durum]-sira[b.durum]).map(v=>{
     const [c,t]=KANAL_DURUM[v.durum]||["mid",v.durum], dg=v.fiyat!=null&&v.fiyat<10?4:2;
     return `<div class="card">

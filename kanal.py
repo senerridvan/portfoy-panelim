@@ -22,6 +22,8 @@ def oku():
 def durum(tur, fiyat, seviye):
     if fiyat is None:
         return "veri_yok"
+    if tur == "yok":
+        return "yeni_alim_yok"
     yakin = abs(fiyat / seviye - 1) < 0.01
     if tur == "altinda":
         ok = fiyat < seviye

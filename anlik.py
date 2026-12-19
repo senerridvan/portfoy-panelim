@@ -16,7 +16,7 @@ EK = [
     ("VOO", "VOO"), ("QQQ", "QQQ"), ("XLK", "XLK"), ("IBB", "IBB"),
     ("Nasdaq 100 vadeli", "NQ=F"), ("S&P 500 vadeli", "ES=F"),
     ("10 yıllık faiz", "^TNX"), ("VIX", "^VIX"), ("Dolar endeksi", "DX-Y.NYB"),
-    ("Altın", "GC=F"), ("Gümüş", "SI=F"),
+    ("Altın", "GC=F"), ("Gümüş", "SI=F"), ("TLT (uzun vadeli ABD tahvili)", "TLT"),
 ]
 
 
