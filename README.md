@@ -3,7 +3,14 @@
 ABD borsası, altın, gümüş, kripto, tahvil faizleri ve sektör ETF'lerini tek sayfada gösteren,
 kendini her gün güncelleyen basit bir takip paneli.
 
-**Sekmeler:** Panel · Tetikleyiciler · Piyasa · Sektör ETF akışları · Olasılıklar
+**Sürüm 15 · Aralık 2026**
+
+**Sekmeler:** Panel · Tetikleyiciler · Piyasa · Sektör ETF akışları · Seviyeler · Olasılıklar · BIST bilanço
+
+- **Sektör ETF akışları:** 11 sektör ETF'inde gerçek para giriş-çıkışı (pay sayısı değişimi), son 5 işlem günü gün gün.
+- **Seviyeler:** `seviyeler.json` dosyasındaki destek/direnç tablosunu güncel fiyatlarla karşılaştırır,
+  her varlık için "Alınabilir / Sınırda / Geri çekilme bekle / Bekle" yazar. Tabloyu kendine göre değiştirebilirsin.
+- **BIST bilanço:** BIST 100'de son 3 çeyrektir kârı artan, borcu azalan ve görece ucuz şirketleri listeler.
 
 - **Olasılıklar:** Son ~20 yılın haftalık verisinde bugünkü koşulların (dolar, 10 yıllık faiz, VIX,
   kredi koşulları, trend) oluştuğu haftaları bulur ve sonraki 1 ve 3 ayda ne olduğunu sayar.
@@ -21,7 +28,24 @@ kendini her gün güncelleyen basit bir takip paneli.
 **Web'den:** Bu deponun GitHub Pages bağlantısını aç. Veriler GitHub Actions ile her gün otomatik güncellenir.
 
 **Kendi bilgisayarında:** Python 3 kur, `guncelle.bat` (Windows) veya `guncelle.command` (Mac) dosyasını çalıştır.
-Ek paket gerekmez.
+Ek paket gerekmez. Sorun olursa `teshis.bat` çalıştır, `teshis sonucu.txt` dosyası neyin bozuk olduğunu yazar.
+
+**Anlık fiyatlar:** `anlik.json` dosyası ABD seansında 15 dakikada bir, diğer saatlerde saatte bir otomatik yenilenir
+(seviye tablosundaki varlıklar + VOO, QQQ, vadeliler, 10 yıllık faiz, VIX, dolar endeksi, altın, gümüş).
+
+## Kendi kopyanı kurmak (bilgisayarın kapalıyken de güncellensin)
+
+1. Sağ üstten **Fork** ile depoyu kendi hesabına kopyala.
+2. Kendi kopyanda **Actions** sekmesine gir, "I understand my workflows, go ahead and enable them" butonuna bas.
+   (GitHub, kopyalanan depolarda zamanlanmış işleri güvenlik için kapalı başlatır.)
+3. **Settings > Pages** bölümünde Source olarak "Deploy from a branch", dal olarak `main` / `(root)` seç.
+   Birkaç dakika sonra panelin `https://KULLANICIADIN.github.io/portfoy-panelim/` adresinde açılır.
+4. İsteğe bağlı: FRED verileri (kredi spread'leri, reel faiz) için ücretsiz anahtar al
+   (fredaccount.stlouisfed.org > API Keys) ve **Settings > Secrets and variables > Actions** bölümüne
+   `FRED_API_KEY` adıyla ekle. Eklemezsen panel bu göstergeleri yaklaşık hesaplar.
+5. Actions sekmesinden "Veri güncelle" ve "Anlık fiyat" işlerini bir kez **Run workflow** ile elle çalıştır.
+
+Kendi bilgisayarında FRED açılmazsa anahtarı `ayarlar.json` dosyasındaki `fred_api_anahtari` alanına yaz.
 
 ## Kendi planını eklemek (isteğe bağlı, sadece kendi bilgisayarında)
 
