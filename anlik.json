@@ -1,0 +1,451 @@
+{
+ "guncelleme_utc": "2026-12-19 08:12",
+ "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
+ "tablo_tarih": "2026-12-19",
+ "kurallar": "19 Aralık kripto yorumu: Kripto Nasdaq'ı takip ediyor; Noel'e kadar kısa hafta boyunca Nasdaq'ta yükseliş bekleniyor, geri çekilmeler Noel'e kadar alım fırsatı. Sonrası belirsiz, inat etme. Fed'den ocak ve mart faiz artışı bekleniyor. Seviye 4 saat üstünde kalınca alınır.",
+ "seviyeler": [
+  {
+   "ad": "BIST 100",
+   "yahoo": "XU100.IS",
+   "tur": "ustunde",
+   "seviye": 11000,
+   "destek": [
+    10700
+   ],
+   "direnc": [
+    10850
+   ],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 0.09,
+   "fiyat": 11010.0,
+   "zaman_utc": "2026-12-18 15:00",
+   "seans_fiyati": 11010.0,
+   "gun_yuksek": 11037.1,
+   "gun_dusuk": 10878.95,
+   "onceki_kapanis": 10891.5
+  },
+  {
+   "ad": "Nasdaq 100",
+   "yahoo": "^NDX",
+   "tur": "ustunde",
+   "seviye": 26250,
+   "destek": [
+    26980,
+    26700,
+    26250
+   ],
+   "direnc": [
+    27400,
+    27500
+   ],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 6.01,
+   "fiyat": 27826.761719,
+   "zaman_utc": "2026-12-18 21:00",
+   "seans_fiyati": 27826.762,
+   "gun_yuksek": 27838.785,
+   "gun_dusuk": 27245.527,
+   "onceki_kapanis": 27406.295
+  },
+  {
+   "ad": "S&P 500",
+   "yahoo": "^GSPC",
+   "tur": "ustunde",
+   "seviye": 7040,
+   "destek": [
+    7000
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 3.71,
+   "fiyat": 7301.330078,
+   "zaman_utc": "2026-12-18 21:00",
+   "seans_fiyati": 7301.33,
+   "gun_yuksek": 7317.13,
+   "gun_dusuk": 7181.06,
+   "onceki_kapanis": 7196.6
+  },
+  {
+   "ad": "VIX",
+   "yahoo": "^VIX",
+   "tur": "altinda",
+   "seviye": 20,
+   "destek": [],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": -13.05,
+   "fiyat": 17.389999,
+   "zaman_utc": "2026-12-18 21:15",
+   "seans_fiyati": 17.39,
+   "gun_yuksek": 21.19,
+   "gun_dusuk": 17.15,
+   "onceki_kapanis": 20.38
+  },
+  {
+   "ad": "Ons altın",
+   "yahoo": "GC=F",
+   "tur": "ustunde",
+   "seviye": 3700,
+   "destek": [],
+   "direnc": [],
+   "durum": "sinirda",
+   "uzaklik_yuzde": -0.6,
+   "fiyat": 3677.899902,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 3677.9,
+   "gun_yuksek": 3731.8,
+   "gun_dusuk": 3644.2,
+   "onceki_kapanis": 3734.6
+  },
+  {
+   "ad": "Gümüş",
+   "yahoo": "SI=F",
+   "tur": "ustunde",
+   "seviye": 44.5,
+   "destek": [
+    42
+   ],
+   "direnc": [],
+   "durum": "bekle",
+   "uzaklik_yuzde": -3.06,
+   "fiyat": 43.139,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 43.139,
+   "gun_yuksek": 43.655,
+   "gun_dusuk": 42.325,
+   "onceki_kapanis": 43.722
+  },
+  {
+   "ad": "IGV (yazılım)",
+   "yahoo": "IGV",
+   "tur": "ustunde",
+   "seviye": 99,
+   "destek": [
+    98.5
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 6.14,
+   "fiyat": 105.08,
+   "zaman_utc": "2026-12-19 00:45",
+   "seans_fiyati": 104.43,
+   "gun_yuksek": 105.07,
+   "gun_dusuk": 101.72,
+   "onceki_kapanis": 101.2
+  },
+  {
+   "ad": "SMH (yarı iletken)",
+   "yahoo": "SMH",
+   "tur": "ustunde",
+   "seviye": 445,
+   "destek": [
+    424
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 5.83,
+   "fiyat": 470.96,
+   "zaman_utc": "2026-12-19 00:57",
+   "seans_fiyati": 470.61,
+   "gun_yuksek": 471.04,
+   "gun_dusuk": 453.92,
+   "onceki_kapanis": 468.28
+  },
+  {
+   "ad": "SOXX (yarı iletken)",
+   "yahoo": "SOXX",
+   "tur": "geri_cekilme",
+   "seviye": 139,
+   "destek": [],
+   "direnc": [],
+   "durum": "geri_bekle",
+   "uzaklik_yuzde": 7.28,
+   "fiyat": 149.1238,
+   "zaman_utc": "2026-12-19 00:59",
+   "seans_fiyati": 148.74,
+   "gun_yuksek": 148.79,
+   "gun_dusuk": 143.2,
+   "onceki_kapanis": 148.78
+  },
+  {
+   "ad": "CIBR (siber güvenlik)",
+   "yahoo": "CIBR",
+   "tur": "ustunde",
+   "seviye": 107,
+   "destek": [
+    104.5,
+    107
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 11.33,
+   "fiyat": 119.1281,
+   "zaman_utc": "2026-12-19 00:58",
+   "seans_fiyati": 116.36,
+   "gun_yuksek": 117.79,
+   "gun_dusuk": 113.05,
+   "onceki_kapanis": 111.6
+  },
+  {
+   "ad": "IBB (biyoteknoloji)",
+   "yahoo": "IBB",
+   "tur": "ustunde",
+   "seviye": 220,
+   "destek": [],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 0.36,
+   "fiyat": 220.8,
+   "zaman_utc": "2026-12-18 23:55",
+   "seans_fiyati": 220.73,
+   "gun_yuksek": 222.87,
+   "gun_dusuk": 218.87,
+   "onceki_kapanis": 221.78
+  },
+  {
+   "ad": "NASA (uzay ETF)",
+   "yahoo": "NASA",
+   "tur": "ustunde",
+   "seviye": 19.8,
+   "destek": [
+    19
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 6.72,
+   "fiyat": 21.1307,
+   "zaman_utc": "2026-12-19 00:57",
+   "seans_fiyati": 21.17,
+   "gun_yuksek": 21.2,
+   "gun_dusuk": 20.11,
+   "onceki_kapanis": 20.31
+  },
+  {
+   "ad": "Bitcoin",
+   "yahoo": "BTC-USD",
+   "tur": "ustunde",
+   "seviye": 47800,
+   "destek": [
+    41600
+   ],
+   "direnc": [
+    50000
+   ],
+   "durum": "bekle",
+   "uzaklik_yuzde": -1.1,
+   "fiyat": 47276.351562,
+   "zaman_utc": "2026-12-19 08:12",
+   "seans_fiyati": 47276.35,
+   "gun_yuksek": 47315.11,
+   "gun_dusuk": 45702.73,
+   "onceki_kapanis": 45702.73
+  },
+  {
+   "ad": "Ethereum",
+   "yahoo": "ETH-USD",
+   "tur": "ustunde",
+   "seviye": 1580,
+   "destek": [
+    1400
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 0.06,
+   "fiyat": 1580.900024,
+   "zaman_utc": "2026-12-19 08:12",
+   "seans_fiyati": 1580.9,
+   "gun_yuksek": 1581.1271,
+   "gun_dusuk": 1514.8109,
+   "onceki_kapanis": 1514.8109
+  },
+  {
+   "ad": "XRP",
+   "yahoo": "XRP-USD",
+   "tur": "ustunde",
+   "seviye": 0.825,
+   "destek": [
+    0.8,
+    0.7
+   ],
+   "direnc": [],
+   "durum": "bekle",
+   "uzaklik_yuzde": -3.16,
+   "fiyat": 0.7989,
+   "zaman_utc": "2026-12-19 08:12",
+   "seans_fiyati": 0.7989,
+   "gun_yuksek": 0.79888,
+   "gun_dusuk": 0.769992,
+   "onceki_kapanis": 0.769992
+  },
+  {
+   "ad": "Solana",
+   "yahoo": "SOL-USD",
+   "tur": "ustunde",
+   "seviye": 63,
+   "destek": [
+    52
+   ],
+   "direnc": [],
+   "durum": "bekle",
+   "uzaklik_yuzde": -4.38,
+   "fiyat": 60.240002,
+   "zaman_utc": "2026-12-19 08:12",
+   "seans_fiyati": 60.24,
+   "gun_yuksek": 60.31248,
+   "gun_dusuk": 57.69354,
+   "onceki_kapanis": 57.69354
+  },
+  {
+   "ad": "Nvidia",
+   "yahoo": "NVDA",
+   "tur": "ustunde",
+   "seviye": 124,
+   "destek": [
+    104.6,
+    101
+   ],
+   "direnc": [],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 14.33,
+   "fiyat": 141.77,
+   "zaman_utc": "2026-12-19 00:59",
+   "seans_fiyati": 141.22,
+   "gun_yuksek": 141.715,
+   "gun_dusuk": 134.57,
+   "onceki_kapanis": 137.77
+  },
+  {
+   "ad": "Micron",
+   "yahoo": "MU",
+   "tur": "ustunde",
+   "seviye": 790,
+   "destek": [
+    739,
+    661
+   ],
+   "direnc": [
+    852
+   ],
+   "durum": "alinabilir",
+   "uzaklik_yuzde": 1.81,
+   "fiyat": 804.3,
+   "zaman_utc": "2026-12-19 01:00",
+   "seans_fiyati": 806.37,
+   "gun_yuksek": 812.7,
+   "gun_dusuk": 764.38,
+   "onceki_kapanis": 859.81
+  }
+ ],
+ "izlenen": [
+  {
+   "ad": "VOO",
+   "yahoo": "VOO",
+   "fiyat": 671.96,
+   "zaman_utc": "2026-12-19 00:58",
+   "seans_fiyati": 670.7,
+   "gun_yuksek": 671.8,
+   "gun_dusuk": 659.095,
+   "onceki_kapanis": 660.95
+  },
+  {
+   "ad": "QQQ",
+   "yahoo": "QQQ",
+   "fiyat": 679.2612,
+   "zaman_utc": "2026-12-19 00:59",
+   "seans_fiyati": 677.9,
+   "gun_yuksek": 677.9,
+   "gun_dusuk": 663.335,
+   "onceki_kapanis": 667.39
+  },
+  {
+   "ad": "XLK",
+   "yahoo": "XLK",
+   "fiyat": 168.72,
+   "zaman_utc": "2026-12-19 00:59",
+   "seans_fiyati": 168.27,
+   "gun_yuksek": 168.39,
+   "gun_dusuk": 164.34,
+   "onceki_kapanis": 165.48
+  },
+  {
+   "ad": "IBB",
+   "yahoo": "IBB",
+   "fiyat": 220.8,
+   "zaman_utc": "2026-12-18 23:55",
+   "seans_fiyati": 220.73,
+   "gun_yuksek": 222.87,
+   "gun_dusuk": 218.87,
+   "onceki_kapanis": 221.78
+  },
+  {
+   "ad": "Nasdaq 100 vadeli",
+   "yahoo": "NQ=F",
+   "fiyat": 28118.25,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 28118.25,
+   "gun_yuksek": 28153.25,
+   "gun_dusuk": 27371.0,
+   "onceki_kapanis": 27668.0
+  },
+  {
+   "ad": "S&P 500 vadeli",
+   "yahoo": "ES=F",
+   "fiyat": 7372.0,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 7372.0,
+   "gun_yuksek": 7383.75,
+   "gun_dusuk": 7218.5,
+   "onceki_kapanis": 7260.75
+  },
+  {
+   "ad": "10 yıllık faiz",
+   "yahoo": "^TNX",
+   "fiyat": 4.979,
+   "zaman_utc": "2026-12-18 19:55",
+   "seans_fiyati": 4.979,
+   "gun_yuksek": 0.0,
+   "gun_dusuk": 0.0,
+   "onceki_kapanis": 4.971
+  },
+  {
+   "ad": "VIX",
+   "yahoo": "^VIX",
+   "fiyat": 17.389999,
+   "zaman_utc": "2026-12-18 21:15",
+   "seans_fiyati": 17.39,
+   "gun_yuksek": 21.19,
+   "gun_dusuk": 17.15,
+   "onceki_kapanis": 20.38
+  },
+  {
+   "ad": "Dolar endeksi",
+   "yahoo": "DX-Y.NYB",
+   "fiyat": 106.441002,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 106.29,
+   "gun_yuksek": 106.474,
+   "gun_dusuk": 105.812,
+   "onceki_kapanis": 106.05
+  },
+  {
+   "ad": "Altın",
+   "yahoo": "GC=F",
+   "fiyat": 3677.899902,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 3677.9,
+   "gun_yuksek": 3731.8,
+   "gun_dusuk": 3644.2,
+   "onceki_kapanis": 3734.6
+  },
+  {
+   "ad": "Gümüş",
+   "yahoo": "SI=F",
+   "fiyat": 43.139,
+   "zaman_utc": "2026-12-18 21:55",
+   "seans_fiyati": 43.139,
+   "gun_yuksek": 43.655,
+   "gun_dusuk": 42.325,
+   "onceki_kapanis": 43.722
+  }
+ ]
+}
