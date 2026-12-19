@@ -1,0 +1,39 @@
+name: Veri güncelle
+
+on:
+  schedule:
+    # Saatler UTC'dir. 06:30 UTC = 09:30 TSİ (sabah), 21:30 UTC = 00:30 TSİ (ABD kapanışı sonrası)
+    - cron: "30 6 * * 1-6"
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch: {}   # Actions sekmesinden "Run workflow" ile elle de çalışır
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veri-guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerçek akış için yfinance (ETF pay sayısı)
+        continue-on-error: true
+        run: pip install --quiet yfinance
+      - name: Verileri çek
+        env:
+          PYTHONUTF8: "1"
+        run: python veri_guncelle.py
+      - name: Değişiklikleri kaydet
+        run: |
+          git config user.name "panel-bot"
+          git config user.email "panel-bot@users.noreply.github.com"
+          git add veri.js pay_gecmisi.json bilanco_onbellek.json bist100.txt || true
+          git diff --staged --quiet || git commit -m "Veri güncellemesi $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push

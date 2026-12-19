@@ -1,4 +1,4 @@
-PORTFÖY PANELİM — KURULUM (SÜRÜM 4)
+PORTFÖY PANELİM — KURULUM (SÜRÜM 6)
 ==================================
 
 Bu sürüm EK PAKET GEREKTİRMEZ (yfinance kurulmaz). Sadece Python yeterli.
@@ -40,6 +40,22 @@ YENİ: OLASILIKLAR SAYFASI (5. sekme)
      (BTC ve yarı iletken kuralları kapalıysa istatistik ne derse desin "Bulaşma").
    - Analiz anahtar kelime tabanlıdır; çok önemli bir haberi bana (Claude'a) da gönder.
 
+FRED AÇILMIYORSA (kredi spread'leri, reel faiz)
+   Program sırayla şunları dener: normal bağlantı > Windows curl > FRED API > GitHub kopyası.
+   İlk çalıştırmada klasörde ayarlar.json oluşur. İki seçenekten birini doldur:
+   a) "github_veri_adresi": GitHub'daki panelinin veri.js adresi, örn.
+      https://KULLANICI-ADIN.github.io/portfoy-panelim/veri.js
+      GitHub ABD'de çalıştığı için FRED'e oradan ulaşılır; bilgisayarın veriyi oradan alır.
+   b) "fred_api_anahtari": fredaccount.stlouisfed.org adresinden ücretsiz hesap açıp
+      "API Keys" bölümünden alınan anahtar.
+
+HÜKÜM BASAMAKLARI (Olasılıklar sekmesi)
+   Çok güçlü alım > Güçlü alım > Alım uygulanabilir > Bekle > Bulaşma
+   Puan (0-100): geçmişte bu koşullarda ortalamaya göre üstünlük, 3 ay yükseliş oranı,
+   %10+ düşüş riski, son 7 günün haberleri ve 40 haftalık trend birlikte hesaplanır.
+   "Bekle" denen her varlık için bir takip değeri verilir ve Takip listesine kaydedilir;
+   fiyat o değere gelince Panel'deki "Bugün yapılacaklar"da uyarı çıkar.
+
 SEKTÖR AKIŞLARI
    Gerçek ETF para akışı ücretli servislerdedir. Bu panel hacim yöntemiyle TAHMİN gösterir
    (kapanışın gün içi aralıktaki yeri x dolar hacmi). Alım-satım baskısını gösterir,
@@ -50,3 +66,14 @@ VERİ KAYNAKLARI
    Faiz, enflasyon beklentisi, reel faiz, kredi spread'leri: FRED (1 iş günü gecikmeli).
 
 Bu panel yatırım tavsiyesi değil, karar çerçevesidir.
+
+BIST BİLANÇO SAYFASI (v10)
+- guncelle her çalıştığında BIST 100 şirketlerinin son 8 çeyrek bilançosu İş Yatırım'dan alınır.
+- İlk çalıştırma 3-5 dakika sürer; sonra bilançolar 5 gün bilanco_onbellek.json'da saklanır, çalıştırma kısalır.
+- Endeks değişirse bist100.txt dosyasındaki kodları düzenle.
+- Sadece ABD tarafını hızlı güncellemek için: python veri_guncelle.py --bistsiz
+
+SEVİYELER SAYFASI (v14)
+- Yorumcunun kritik seviye tablosu seviyeler.json dosyasında. Yeni tablo gelince bu dosyayı güncelle (ya da tabloyu Claude'a ver, dosyayı yeniden yazsın).
+- guncelle her çalıştığında her varlığın güncel fiyatı alınır ve "Alınabilir / Sınırda / Geri çekilme bekle / Bekle" olarak işaretlenir.
+- "Teyitli" = son iki günün kapanışı da şartı sağlıyor.

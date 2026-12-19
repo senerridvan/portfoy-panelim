@@ -30,6 +30,23 @@ VARLIK = [
     ("btc", "BTC-USD", "Bitcoin"),
     ("tlt", "TLT", "Uzun vadeli ABD tahvili (TLT)"),
 ]
+# 11 ana sektör ETF'i (S&P 500 sektörleri) ve takip edilen hisseler
+SEKTOR_ETF = [
+    ("xlk", "XLK", "Teknoloji (XLK)"), ("xlf", "XLF", "Finans (XLF)"), ("xlv", "XLV", "Sağlık (XLV)"),
+    ("xly", "XLY", "İsteğe bağlı tüketim (XLY)"), ("xlp", "XLP", "Temel tüketim (XLP)"), ("xle", "XLE", "Enerji (XLE)"),
+    ("xli", "XLI", "Sanayi (XLI)"), ("xlb", "XLB", "Temel malzemeler (XLB)"), ("xlre", "XLRE", "Gayrimenkul (XLRE)"),
+    ("xlu", "XLU", "Kamu hizmetleri (XLU)"), ("xlc", "XLC", "İletişim (XLC)"),
+]
+HISSE = [
+    ("nvda", "NVDA", "Nvidia"), ("msft", "MSFT", "Microsoft"), ("googl", "GOOGL", "Alphabet (Google)"),
+    ("aapl", "AAPL", "Apple"), ("amzn", "AMZN", "Amazon"), ("meta", "META", "Meta"),
+    ("avgo", "AVGO", "Broadcom"), ("tsla", "TSLA", "Tesla"), ("mrvl", "MRVL", "Marvell"),
+    ("klac", "KLAC", "KLA Corp"), ("lmt", "LMT", "Lockheed Martin"),
+]
+TUM = [(k, t, a, "ana") for k, t, a in VARLIK] + [(k, t, a, "sektor") for k, t, a in SEKTOR_ETF] + \
+      [(k, t, a, "hisse") for k, t, a in HISSE]
+VARSAYILAN_KOSUL = ["trend", "y10", "kredi"]
+
 SURUCU = {"dxy": "DX-Y.NYB", "y10": "^TNX", "vix": "^VIX", "hyg": "HYG", "ief": "IEF", "petrol": "CL=F"}
 
 # Her varlığı en çok etkileyen koşullar (önem sırasıyla). Örnek az kalırsa sondan düşürülür.
@@ -81,19 +98,65 @@ RSS = [
     ("CNBC Piyasalar", "https://www.cnbc.com/id/15839069/device/rss/rss.html"),
     ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
     ("Bloomberg HT", "https://www.bloomberght.com/rss"),
-    ("AA Ekonomi", "https://www.aa.com.tr/tr/rss/default?cat=ekonomi"),
 ]
 MIN_ORNEK = 30
 
 
 # ---------------------------------------------------------------- yardımcılar
 def hafta_anahtari(iso):
-    y, w, _ = dt.date.fromisoformat(iso).isocalendar()
+    """Yahoo haftalık satırları bazı varlıklarda Pazar, bazılarında Pazartesi tarihli gelir.
+    3 gün ekleyince ikisi de aynı ISO haftasına düşer."""
+    y, w, _ = (dt.date.fromisoformat(iso) + dt.timedelta(days=3)).isocalendar()
     return f"{y}-{w:02d}"
 
 
+def sonraki_hafta(key):
+    y, w = map(int, key.split("-"))
+    d = dt.date.fromisocalendar(y, w, 4) + dt.timedelta(weeks=1)
+    y2, w2, _ = d.isocalendar()
+    return f"{y2}-{w2:02d}"
+
+
+def izgaraya_yay(seriler, sinir=3):
+    """Tüm serileri kesintisiz bir hafta ızgarasına oturtur; eksik haftaları en fazla 'sinir'
+    hafta boyunca son değerle doldurur (tatil, veri boşluğu, farklı başlangıç günü)."""
+    tum = set().union(*[set(s) for s in seriler.values() if s])
+    bas, son = min(tum), max(tum)
+    izgara = [bas]
+    while izgara[-1] < son:
+        izgara.append(sonraki_hafta(izgara[-1]))
+    out = {}
+    for k, s in seriler.items():
+        if not s:
+            out[k] = {}
+            continue
+        d, son_deger, bos = {}, None, 0
+        ilk = min(s)
+        for w in izgara:
+            if w < ilk:
+                continue
+            if w in s:
+                son_deger, bos = s[w], 0
+                d[w] = son_deger
+            elif son_deger is not None and bos < sinir:
+                bos += 1
+                d[w] = son_deger
+        out[k] = d
+    return izgara, out
+
+
 def haftalik_seri(yahoo_fn, t):
-    rows = yahoo_fn(t, rng="20y", interval="1wk")
+    rows, hata = None, None
+    for i, rng in enumerate(("20y", "20y", "max")):
+        try:
+            rows = yahoo_fn(t, rng=rng, interval="1wk")
+            if rows and len(rows) >= 120:
+                break
+        except Exception as e:
+            hata = e
+        time.sleep(4 + i * 6)
+    if not rows:
+        raise RuntimeError(hata or "boş veri")
     s = {}
     for r in rows:
         c = r[4]
@@ -128,7 +191,7 @@ def medyan(v):
 # ---------------------------------------------------------------- ana hesap
 def hesapla(seriler):
     """seriler: {anahtar: {hafta: kapanış}} -> panel için sonuç sözlüğü"""
-    haftalar = sorted(set().union(*[set(s) for s in seriler.values()]))
+    haftalar, seriler = izgaraya_yay(seriler)
     if len(haftalar) < 120:
         raise RuntimeError("Yeterli haftalık veri yok")
     # 'kredi' sentetik serisi: HYG/IEF oranı (yükselirse kredi koşulları iyileşiyor)
@@ -185,11 +248,11 @@ def hesapla(seriler):
 
     son = N - 1
     varliklar = []
-    for anahtar, t, ad in VARLIK:
+    for anahtar, t, ad, grup in TUM:
         if anahtar not in S or len(S[anahtar]) < 120:
-            varliklar.append({"k": anahtar, "t": t, "ad": ad, "hata": "Yeterli geçmiş veri yok"})
+            varliklar.append({"k": anahtar, "t": t, "ad": ad, "grup": grup, "hata": "Yeterli geçmiş veri yok"})
             continue
-        kos = VARLIK_KOSUL[anahtar]
+        kos = VARLIK_KOSUL.get(anahtar, VARSAYILAN_KOSUL)
         simdi = {k: durum(k, anahtar, son) for k in kos}
         # son hafta eksikse (ör. tatil) bir önceki haftaya bak
         if any(v is None for v in simdi.values()):
@@ -220,9 +283,18 @@ def hesapla(seriler):
         n = len(r13)
         oran = lambda v, f: round(sum(1 for x in v if f(x)) / len(v) * 100) if v else None
         ozet_yillar = sorted(set(yillar))
+        sn = son if deger(anahtar, son) is not None else son - 1
+        def ort(n):
+            v = [deger(anahtar, j) for j in range(sn - n + 1, sn + 1)]
+            return round(sum(v) / n, 4) if all(x is not None for x in v) else None
+        son13 = [deger(anahtar, j) for j in range(sn - 12, sn + 1) if deger(anahtar, j) is not None]
         varliklar.append({
-            "k": anahtar, "t": t, "ad": ad,
-            "fiyat": deger(anahtar, son),
+            "k": anahtar, "t": t, "ad": ad, "grup": grup,
+            "fiyat": deger(anahtar, sn),
+            "sma40": ort(40), "sma10": ort(10),
+            "dip13": round(min(son13), 4) if son13 else None, "zirve13": round(max(son13), 4) if son13 else None,
+            "eksik": [KOSUL_AD[k] for k in kos if simdi.get(k) is None],
+            "d4": round(degisim4(anahtar, son), 1) if degisim4(anahtar, son) is not None else None,
             "kosullar": [{"k": k, "ad": KOSUL_AD[k], "durum": ETIKET.get((k, simdi[k]), "—"),
                           "kullanildi": k in kullanilan} for k in kos],
             "n": n,
@@ -276,7 +348,7 @@ def hesapla(seriler):
 
 def olasilik_gercek(yahoo_fn, log, hatalar):
     seriler = {}
-    for k, t, _ in VARLIK:
+    for k, t, _, _g in TUM:
         try:
             seriler[k] = haftalik_seri(yahoo_fn, t)
         except Exception as e:
@@ -360,6 +432,47 @@ def rss_haberleri(http_get, log, hatalar):
     return out
 
 
+def hisse_haberleri(http_get, log, hatalar):
+    """Her hisse için Yahoo Finance haber başlıkları (RSS)."""
+    out, hata = [], 0
+    sinir = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(days=5)
+    from email.utils import parsedate_to_datetime
+    for k, t, ad in HISSE:
+        if hata >= 3:  # üst üste başarısızsa vakit kaybetme
+            break
+        try:
+            xml = http_get(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US",
+                           tries=1, timeout=8, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml,*/*"})
+            kok = ET.fromstring(xml.encode("utf-8"))
+            say = 0
+            for it in kok.iter("item"):
+                baslik = _temiz(it.findtext("title"))
+                tarih = ""
+                try:
+                    td = parsedate_to_datetime(it.findtext("pubDate") or "").astimezone(dt.timezone.utc).replace(tzinfo=None)
+                    if td < sinir:
+                        continue
+                    tarih = (td + dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
+                except Exception:
+                    pass
+                if not baslik:
+                    continue
+                out.append({"kaynak": f"Yahoo Finance · {t}", "baslik": baslik[:200],
+                            "metin": _temiz(it.findtext("description"))[:500], "tarih": tarih,
+                            "url": (it.findtext("link") or "").strip(), "agirlik": 0.5, "hisse": k})
+                say += 1
+                if say >= 8:
+                    break
+            hata = 0
+        except Exception as e:
+            hata += 1
+            log(f"Hisse haberi {t}: {e}")
+        time.sleep(0.2)
+    if not out:
+        hatalar.append("Hisse haberleri (Yahoo RSS) alınamadı; haberleri sayfaya elle yapıştırabilirsin.")
+    return out
+
+
 # ---------------------------------------------------------------- demo
 def olasilik_demo():
     import random, math
@@ -368,7 +481,11 @@ def olasilik_demo():
     haftalar = [hafta_anahtari((bas + dt.timedelta(weeks=i)).isoformat()) for i in range(1000)]
     x = {"dxy": 95.0, "y10": 3.0, "vixs": 0.0, "hyg": 80.0, "ief": 100.0, "petrol": 70.0,
          "voo": 1500.0, "qqq": 50.0, "smh": 30.0, "altin": 900.0, "gumus": 15.0, "btc": 400.0, "tlt": 90.0}
-    S = {k: {} for k in list(SURUCU) + [v[0] for v in VARLIK]}
+    S = {k: {} for k in list(SURUCU) + [v[0] for v in TUM]}
+    ek = {v[0]: (random.uniform(0.0005, 0.004), random.uniform(0.3, 1.4), random.uniform(-0.6, 0.6), random.uniform(0.01, 0.04))
+          for v in TUM if v[3] != "ana"}
+    for k in ek:
+        x[k] = 100.0
     for w in haftalar:
         e_d, e_y, e_r = random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1)
         x["dxy"] *= 1 + 0.009 * e_d
@@ -385,6 +502,8 @@ def olasilik_demo():
         x["gumus"] *= 1 + 0.001 + 0.03 * e_a - 0.012 * e_d - 0.008 * e_y
         x["btc"] *= 1 + 0.008 + 0.09 * random.gauss(0, 1) + 0.03 * e_r - 0.02 * e_d
         x["tlt"] *= 1 - 0.015 * e_y + 0.0002
+        for k, (dr, b, g, idio) in ek.items():
+            x[k] *= 1 + dr + 0.02 * b * e_r - 0.01 * g * e_y + idio * random.gauss(0, 1)
         for k in S:
             if k == "vix":
                 S[k][w] = max(10, 18 + 5 * x["vixs"])
@@ -402,4 +521,8 @@ def haber_demo():
          "metin": "Zayıf veri sonrası iki yıllık tahvil faizi düştü, dolar endeksi geriledi.", "tarih": simdi, "url": "", "agirlik": 0.5},
         {"kaynak": "Örnek", "baslik": "OpenAI gelir hedeflerinin altında kaldı; çip hisseleri sert düştü",
          "metin": "", "tarih": simdi, "url": "", "agirlik": 0.5},
+        {"kaynak": "Örnek · NVDA", "baslik": "Nvidia shares fall as Huang faces Senate probe over chip exports to China",
+         "metin": "", "tarih": simdi, "url": "", "agirlik": 0.5, "hisse": "nvda"},
+        {"kaynak": "Örnek · MSFT", "baslik": "Microsoft beats estimates, raises guidance on Azure AI demand",
+         "metin": "", "tarih": simdi, "url": "", "agirlik": 0.5, "hisse": "msft"},
     ]

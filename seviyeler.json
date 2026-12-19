@@ -1,0 +1,213 @@
+{
+ "_aciklama": "Yorumcunun kritik seviye tablosu. Yeni tablo gelince 'tarih', 'kaynak' ve aşağıdaki seviyeleri güncelle (ya da tabloyu Claude'a verip bu dosyayı yeniden yazdır). Kural türleri: ustunde = fiyat seviyenin üstündeyse alınabilir; altinda = değer seviyenin altındaysa olumlu (VIX gibi); geri_cekilme = seviye üstünde olsa da önce geri çekilme beklenir; aralik_bekle = iki seviye arasında alım yok.",
+ "kaynak": "Tunç Şatıroğlu (Kanal Finans)",
+ "tarih": "2026-12-19",
+ "kurallar_genel": "19 Aralık kripto yorumu: Kripto Nasdaq'ı takip ediyor; Noel'e kadar kısa hafta boyunca Nasdaq'ta yükseliş bekleniyor, geri çekilmeler Noel'e kadar alım fırsatı. Sonrası belirsiz, inat etme. Fed'den ocak ve mart faiz artışı bekleniyor. Seviye 4 saat üstünde kalınca alınır.",
+ "varliklar": [
+  {
+   "ad": "BIST 100",
+   "yahoo": "XU100.IS",
+   "tur": "ustunde",
+   "seviye": 11000,
+   "destek": [
+    10700
+   ],
+   "direnc": [
+    10850
+   ],
+   "not": "Yükseliş trendi için 11.000 üstünde günlük kapanış gerekir; o zamana kadar yatay bekleniyor. 10.700 kırılırsa yeni kısa pozisyon."
+  },
+  {
+   "ad": "Nasdaq 100",
+   "yahoo": "^NDX",
+   "tur": "ustunde",
+   "seviye": 26250,
+   "destek": [
+    26980,
+    26700,
+    26250
+   ],
+   "direnc": [
+    27400,
+    27500
+   ],
+   "not": "27.400-27.500'den döndü. Geri çekilmede olası dönüş yerleri 26.980 ve 26.700 (Fibonacci, garantisi yok). 26.250 üstü kaldıkça alım yönlü."
+  },
+  {
+   "ad": "S&P 500",
+   "yahoo": "^GSPC",
+   "tur": "ustunde",
+   "seviye": 7040,
+   "destek": [
+    7000
+   ],
+   "direnc": [],
+   "not": "7.040 geçilirse 'ala döndü' denir."
+  },
+  {
+   "ad": "VIX",
+   "yahoo": "^VIX",
+   "tur": "altinda",
+   "seviye": 20,
+   "destek": [],
+   "direnc": [],
+   "not": "Rallinin sürmesi için 20'nin altında olmalı."
+  },
+  {
+   "ad": "Ons altın",
+   "yahoo": "GC=F",
+   "tur": "ustunde",
+   "seviye": 3700,
+   "destek": [],
+   "direnc": [],
+   "not": "3.700 geçilirse alınır; witching satışında geri çekilirse haftaya alım fırsatı."
+  },
+  {
+   "ad": "Gümüş",
+   "yahoo": "SI=F",
+   "tur": "ustunde",
+   "seviye": 44.5,
+   "destek": [
+    42
+   ],
+   "direnc": [],
+   "not": "44,5 geçilirse ya da geri çekilmede 42'den yukarı dönerse alınır."
+  },
+  {
+   "ad": "IGV (yazılım)",
+   "yahoo": "IGV",
+   "tur": "ustunde",
+   "seviye": 99,
+   "destek": [
+    98.5
+   ],
+   "direnc": [],
+   "not": "Açılıştan sonra 99 üstünde kalıp yükselirse ya da geri çekilip dönerse alınır."
+  },
+  {
+   "ad": "SMH (yarı iletken)",
+   "yahoo": "SMH",
+   "tur": "ustunde",
+   "seviye": 445,
+   "destek": [
+    424
+   ],
+   "direnc": [],
+   "not": "424 geçildi; bir parça geri çekilme ya da 445 üstü alım."
+  },
+  {
+   "ad": "SOXX (yarı iletken)",
+   "yahoo": "SOXX",
+   "tur": "geri_cekilme",
+   "seviye": 139,
+   "destek": [],
+   "direnc": [],
+   "not": "139'da düşen kanalı zorluyor; önce geri çekilme görmek gerekir."
+  },
+  {
+   "ad": "CIBR (siber güvenlik)",
+   "yahoo": "CIBR",
+   "tur": "ustunde",
+   "seviye": 107,
+   "destek": [
+    104.5,
+    107
+   ],
+   "direnc": [],
+   "not": "Geri çekilmede 107 altına inmez ve dönerse alınır."
+  },
+  {
+   "ad": "IBB (biyoteknoloji)",
+   "yahoo": "IBB",
+   "tur": "ustunde",
+   "seviye": 220,
+   "destek": [],
+   "direnc": [],
+   "not": "Yeni alım için 220 geçilmeli."
+  },
+  {
+   "ad": "NASA (uzay ETF)",
+   "yahoo": "NASA",
+   "tur": "ustunde",
+   "seviye": 19.8,
+   "destek": [
+    19
+   ],
+   "direnc": [],
+   "not": "19,80 hareketli ortalama geçilirse daha güçlü hareket."
+  },
+  {
+   "ad": "Bitcoin",
+   "yahoo": "BTC-USD",
+   "tur": "ustunde",
+   "seviye": 47800,
+   "destek": [
+    41600
+   ],
+   "direnc": [
+    50000
+   ],
+   "not": "47.800 (SuperTrend) üstünde 4 saat kalırsa alınır. Asıl trend dönüşü Gauss kanalı ~50.000 üstü. Destek 41.600."
+  },
+  {
+   "ad": "Ethereum",
+   "yahoo": "ETH-USD",
+   "tur": "ustunde",
+   "seviye": 1580,
+   "destek": [
+    1400
+   ],
+   "direnc": [],
+   "not": "1.570-1.580 geçilirse alınır (tuzağa düşmemek için 1.580). 4 saatlikte SuperTrend al'a döndü."
+  },
+  {
+   "ad": "XRP",
+   "yahoo": "XRP-USD",
+   "tur": "ustunde",
+   "seviye": 0.825,
+   "destek": [
+    0.8,
+    0.7
+   ],
+   "direnc": [],
+   "not": "0,80'de biraz, 0,825 geçilince biraz daha alınabilir."
+  },
+  {
+   "ad": "Solana",
+   "yahoo": "SOL-USD",
+   "tur": "ustunde",
+   "seviye": 63,
+   "destek": [
+    52
+   ],
+   "direnc": [],
+   "not": "8 saatlikte net düşüş; 63 geçilirse iyi olur."
+  },
+  {
+   "ad": "Nvidia",
+   "yahoo": "NVDA",
+   "tur": "ustunde",
+   "seviye": 124,
+   "destek": [
+    104.6,
+    101
+   ],
+   "direnc": [],
+   "not": "Şatıroğlu: 124 altı 100'e kadar yol var. 124 üstü kapanış = kırılan destek geri alındı."
+  },
+  {
+   "ad": "Micron",
+   "yahoo": "MU",
+   "tur": "ustunde",
+   "seviye": 790,
+   "destek": [
+    739,
+    661
+   ],
+   "direnc": [
+    852
+   ],
+   "not": "Şatıroğlu seviye vermedi; 790 kırılım desteği, 852 hedef (teknik analiz notları), 661 Metin Mutlu'nun desteği."
+  }
+ ]
+}
