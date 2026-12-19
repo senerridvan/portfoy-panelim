@@ -29,6 +29,7 @@ jobs:
       - name: Verileri çek
         env:
           PYTHONUTF8: "1"
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python veri_guncelle.py
       - name: Değişiklikleri kaydet
         run: |

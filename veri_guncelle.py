@@ -148,6 +148,9 @@ def ayarlar():
 
 
 AYAR = ayarlar()
+# GitHub Actions: anahtar depo sırrı (FRED_API_KEY) olarak verilirse onu kullan
+if os.environ.get("FRED_API_KEY") and not AYAR.get("fred_api_anahtari"):
+    AYAR["fred_api_anahtari"] = os.environ["FRED_API_KEY"].strip()
 FRED_YOL = None  # hangi yöntem çalıştı: "urllib" | "curl" | "api"
 
 
