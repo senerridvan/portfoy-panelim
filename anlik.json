@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2026-12-20 01:50",
+ "guncelleme_utc": "2026-12-20 02:44",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-19",
  "kurallar": "19 Aralık Nasdaq yorumu: Perşembe-cuma yükselişi ayı piyasası içinde, ama günlükte 14 Ekim'den beri ilk kez Kaufman ortalamasının üstüne çıkıldı; yükselişin 28 Aralık / 4 Ocak civarına kadar sürmesi bekleniyor. Elinde varsa tut; 28.500-29.000 civarından aşağı dönerse oyalanma. Fed 27 Ocak ve 17 Mart'ta faiz artırır, dönüş en erken 28 Nisan / 2. çeyrek. Ocak'ta yapay zeka düzenlemesi riski.",
@@ -239,12 +239,12 @@
     50000
    ],
    "durum": "bekle",
-   "uzaklik_yuzde": -1.84,
-   "fiyat": 46918.578125,
-   "zaman_utc": "2026-12-20 01:50",
-   "seans_fiyati": 46918.58,
+   "uzaklik_yuzde": -2.32,
+   "fiyat": 46689.699219,
+   "zaman_utc": "2026-12-20 02:44",
+   "seans_fiyati": 46689.7,
    "gun_yuksek": 47038.066,
-   "gun_dusuk": 46840.87,
+   "gun_dusuk": 46668.836,
    "onceki_kapanis": 47038.066
   },
   {
@@ -257,12 +257,12 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -1.11,
-   "fiyat": 1562.469971,
-   "zaman_utc": "2026-12-20 01:50",
-   "seans_fiyati": 1562.47,
+   "uzaklik_yuzde": -1.8,
+   "fiyat": 1551.5,
+   "zaman_utc": "2026-12-20 02:44",
+   "seans_fiyati": 1551.5,
    "gun_yuksek": 1566.0403,
-   "gun_dusuk": 1558.3184,
+   "gun_dusuk": 1550.6985,
    "onceki_kapanis": 1563.3247
   },
   {
@@ -276,12 +276,12 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -4.53,
-   "fiyat": 0.7876,
-   "zaman_utc": "2026-12-20 01:50",
-   "seans_fiyati": 0.7876,
+   "uzaklik_yuzde": -5.09,
+   "fiyat": 0.783,
+   "zaman_utc": "2026-12-20 02:44",
+   "seans_fiyati": 0.783,
    "gun_yuksek": 0.79359865,
-   "gun_dusuk": 0.7882323,
+   "gun_dusuk": 0.78275293,
    "onceki_kapanis": 0.79359865
   },
   {
@@ -294,12 +294,12 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -4.83,
-   "fiyat": 59.959999,
-   "zaman_utc": "2026-12-20 01:50",
-   "seans_fiyati": 59.96,
+   "uzaklik_yuzde": -5.37,
+   "fiyat": 59.619999,
+   "zaman_utc": "2026-12-20 02:44",
+   "seans_fiyati": 59.62,
    "gun_yuksek": 60.281895,
-   "gun_dusuk": 59.9846,
+   "gun_dusuk": 59.525475,
    "onceki_kapanis": 60.281895
   },
   {
