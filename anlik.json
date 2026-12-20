@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2026-12-20 19:42",
+ "guncelleme_utc": "2026-12-20 20:58",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-19",
  "kurallar": "19 Aralık Nasdaq yorumu: Perşembe-cuma yükselişi ayı piyasası içinde, ama günlükte 14 Ekim'den beri ilk kez Kaufman ortalamasının üstüne çıkıldı; yükselişin 28 Aralık / 4 Ocak civarına kadar sürmesi bekleniyor. Elinde varsa tut; 28.500-29.000 civarından aşağı dönerse oyalanma. Fed 27 Ocak ve 17 Mart'ta faiz artırır, dönüş en erken 28 Nisan / 2. çeyrek. Ocak'ta yapay zeka düzenlemesi riski.",
@@ -94,7 +94,7 @@
    "seans_fiyati": 3677.9,
    "gun_yuksek": 3731.8,
    "gun_dusuk": 3644.2,
-   "onceki_kapanis": 3734.6
+   "onceki_kapanis": 3677.9
   },
   {
    "ad": "Gümüş",
@@ -112,7 +112,7 @@
    "seans_fiyati": 43.139,
    "gun_yuksek": 43.655,
    "gun_dusuk": 42.325,
-   "onceki_kapanis": 43.722
+   "onceki_kapanis": 43.139
   },
   {
    "ad": "IGV (yazılım)",
@@ -239,10 +239,10 @@
     50000
    ],
    "durum": "bekle",
-   "uzaklik_yuzde": -1.98,
-   "fiyat": 46851.480469,
-   "zaman_utc": "2026-12-20 19:42",
-   "seans_fiyati": 46851.48,
+   "uzaklik_yuzde": -2.56,
+   "fiyat": 46576.058594,
+   "zaman_utc": "2026-12-20 20:58",
+   "seans_fiyati": 46576.06,
    "gun_yuksek": 47361.457,
    "gun_dusuk": 46065.48,
    "onceki_kapanis": 47038.066
@@ -257,10 +257,10 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -1.77,
-   "fiyat": 1551.959961,
-   "zaman_utc": "2026-12-20 19:42",
-   "seans_fiyati": 1551.96,
+   "uzaklik_yuzde": -2.25,
+   "fiyat": 1544.52002,
+   "zaman_utc": "2026-12-20 20:58",
+   "seans_fiyati": 1544.52,
    "gun_yuksek": 1580.9197,
    "gun_dusuk": 1522.3596,
    "onceki_kapanis": 1563.3247
@@ -276,10 +276,10 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -4.51,
-   "fiyat": 0.7878,
-   "zaman_utc": "2026-12-20 19:42",
-   "seans_fiyati": 0.7878,
+   "uzaklik_yuzde": -4.97,
+   "fiyat": 0.784,
+   "zaman_utc": "2026-12-20 20:58",
+   "seans_fiyati": 0.784,
    "gun_yuksek": 0.7979842,
    "gun_dusuk": 0.77830917,
    "onceki_kapanis": 0.79359865
@@ -294,10 +294,10 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -4.25,
-   "fiyat": 60.32,
-   "zaman_utc": "2026-12-20 19:42",
-   "seans_fiyati": 60.32,
+   "uzaklik_yuzde": -4.67,
+   "fiyat": 60.060001,
+   "zaman_utc": "2026-12-20 20:58",
+   "seans_fiyati": 60.06,
    "gun_yuksek": 61.309467,
    "gun_dusuk": 59.03866,
    "onceki_kapanis": 60.281895
@@ -413,7 +413,7 @@
    "seans_fiyati": 28118.25,
    "gun_yuksek": 28153.25,
    "gun_dusuk": 27371.0,
-   "onceki_kapanis": 27668.0
+   "onceki_kapanis": 28118.25
   },
   {
    "ad": "S&P 500 vadeli",
@@ -423,7 +423,7 @@
    "seans_fiyati": 7372.0,
    "gun_yuksek": 7383.75,
    "gun_dusuk": 7218.5,
-   "onceki_kapanis": 7260.75
+   "onceki_kapanis": 7372.0
   },
   {
    "ad": "10 yıllık faiz",
@@ -463,7 +463,7 @@
    "seans_fiyati": 3677.9,
    "gun_yuksek": 3731.8,
    "gun_dusuk": 3644.2,
-   "onceki_kapanis": 3734.6
+   "onceki_kapanis": 3677.9
   },
   {
    "ad": "Gümüş",
@@ -473,7 +473,7 @@
    "seans_fiyati": 43.139,
    "gun_yuksek": 43.655,
    "gun_dusuk": 42.325,
-   "onceki_kapanis": 43.722
+   "onceki_kapanis": 43.139
   },
   {
    "ad": "TLT (uzun vadeli ABD tahvili)",
