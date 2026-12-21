@@ -1,8 +1,8 @@
 {
  "_aciklama": "Yorumcunun kritik seviye tablosu. Yeni tablo gelince 'tarih', 'kaynak' ve aşağıdaki seviyeleri güncelle (ya da tabloyu Claude'a verip bu dosyayı yeniden yazdır). Kural türleri: ustunde = fiyat seviyenin üstündeyse alınabilir; altinda = değer seviyenin altındaysa olumlu (VIX gibi); geri_cekilme = seviye üstünde olsa da önce geri çekilme beklenir; aralik_bekle = iki seviye arasında alım yok.",
  "kaynak": "Tunç Şatıroğlu (Kanal Finans)",
- "tarih": "2026-12-19",
- "kurallar_genel": "19 Aralık Nasdaq yorumu: Perşembe-cuma yükselişi ayı piyasası içinde, ama günlükte 14 Ekim'den beri ilk kez Kaufman ortalamasının üstüne çıkıldı; yükselişin 28 Aralık / 4 Ocak civarına kadar sürmesi bekleniyor. Elinde varsa tut; 28.500-29.000 civarından aşağı dönerse oyalanma. Fed 27 Ocak ve 17 Mart'ta faiz artırır, dönüş en erken 28 Nisan / 2. çeyrek. Ocak'ta yapay zeka düzenlemesi riski.",
+ "tarih": "2026-12-21",
+ "kurallar_genel": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
  "varliklar": [
   {
    "ad": "BIST 100",
@@ -10,27 +10,25 @@
    "tur": "ustunde",
    "seviye": 11000,
    "destek": [
-    10700
+    11000
    ],
-   "direnc": [
-    10850
-   ],
-   "not": "Yükseliş trendi için 11.000 üstünde günlük kapanış gerekir; o zamana kadar yatay bekleniyor. 10.700 kırılırsa yeni kısa pozisyon."
+   "direnc": [],
+   "not": "11.000 psikolojik seviye; 11.009'da kapattı, üstünde kalıp kalamayacağı izleniyor. 2 saatlikte 11.000 üstünde gösterge al'a dönüyor."
   },
   {
    "ad": "Nasdaq 100",
    "yahoo": "^NDX",
-   "tur": "ustunde",
-   "seviye": 27500,
+   "tur": "geri_cekilme",
+   "seviye": 27400,
    "destek": [
-    26980,
-    26700
+    27400,
+    27290
    ],
    "direnc": [
     28500,
     29000
    ],
-   "not": "Yükselişin sürmesi bekleniyor; hedef 28.500, belki 29.000. 31.000 beklenmiyor. Oralardan aşağı dönerse sat (kısa vadeli işlem için)."
+   "not": "27.400'e doğru geri çekilme alım fırsatı; yukarıda 28.500-29.000."
   },
   {
    "ad": "S&P 500",
@@ -38,10 +36,12 @@
    "tur": "ustunde",
    "seviye": 7040,
    "destek": [
-    7000
+    7040
    ],
-   "direnc": [],
-   "not": "7.040 geçilirse 'ala döndü' denir."
+   "direnc": [
+    7500
+   ],
+   "not": "Düşeni kırdı; 7.500'e kadar gidebilir, üstüne de çıkabilir."
   },
   {
    "ad": "VIX",
@@ -56,34 +56,34 @@
    "ad": "Ons altın",
    "yahoo": "GC=F",
    "tur": "ustunde",
-   "seviye": 3700,
+   "seviye": 3800,
    "destek": [],
-   "direnc": [],
-   "not": "3.700 geçilirse alınır; witching satışında geri çekilirse haftaya alım fırsatı."
+   "direnc": [
+    3830
+   ],
+   "not": "3.800 geçilirse 8 saatlikte yukarı kırılım; 3.800 geçilmeden alım yok."
   },
   {
    "ad": "Gümüş",
    "yahoo": "SI=F",
    "tur": "ustunde",
    "seviye": 44.5,
-   "destek": [
-    42
+   "destek": [],
+   "direnc": [
+    46.5
    ],
-   "direnc": [],
-   "not": "44,5 geçilirse ya da geri çekilmede 42'den yukarı dönerse alınır."
+   "not": "Alım için 44,5 ve 46,5'in geçildiğini görmek istiyor."
   },
   {
    "ad": "IGV (yazılım)",
    "yahoo": "IGV",
    "tur": "ustunde",
-   "seviye": 102,
+   "seviye": 106,
    "destek": [
     102
    ],
-   "direnc": [
-    106
-   ],
-   "not": "102 üstünde alınır; 106 yakın, geçilir diye tahmin ediyor."
+   "direnc": [],
+   "not": "106'yı geçiyor, yön yukarı; geri çekilme alım fırsatı."
   },
   {
    "ad": "SMH (yarı iletken)",
@@ -103,23 +103,23 @@
    "ad": "SOXX (yarı iletken)",
    "yahoo": "SOXX",
    "tur": "ustunde",
-   "seviye": 139,
+   "seviye": 144.5,
    "destek": [
     139
    ],
    "direnc": [],
-   "not": "Düşen kanalı kırdı ve teyit aldı; yukarı devam edebilir. Pazartesi geri çekilme alım fırsatı."
+   "not": "144,5 tepesi geçildiğinde alım yeri."
   },
   {
    "ad": "CIBR (siber güvenlik)",
    "yahoo": "CIBR",
    "tur": "ustunde",
-   "seviye": 112.5,
+   "seviye": 112,
    "destek": [
-    112.5
+    112
    ],
    "direnc": [],
-   "not": "112,5 geçildi, yön yukarı."
+   "not": "112 geçildi, yön yukarı."
   },
   {
    "ad": "IBB (biyoteknoloji)",
@@ -130,7 +130,7 @@
     220
    ],
    "direnc": [],
-   "not": "Yeni alım önerilmiyor (rotasyon). Elindekini 220 kırılmadıkça satma."
+   "not": "Yeni alım yok. 220 kırılırsa rotasyon, satış önerilebilir."
   },
   {
    "ad": "NASA (uzay ETF)",
@@ -147,48 +147,48 @@
    "ad": "Bitcoin",
    "yahoo": "BTC-USD",
    "tur": "ustunde",
-   "seviye": 47800,
+   "seviye": 46300,
    "destek": [
-    41600
+    46280,
+    43600
    ],
    "direnc": [
-    50000
+    47800
    ],
-   "not": "47.800 (SuperTrend) üstünde 4 saat kalırsa alınır. Asıl trend dönüşü Gauss kanalı ~50.000 üstü. Destek 41.600."
+   "not": "46.280 desteği geri geldi; piyasa açılınca 46.300 üstüne çıkıp koruyabilirse bir parça alınabilir. Sonraki destek 43.600."
   },
   {
    "ad": "Ethereum",
    "yahoo": "ETH-USD",
    "tur": "ustunde",
-   "seviye": 1580,
+   "seviye": 1530,
    "destek": [
-    1400
+    1440
    ],
    "direnc": [],
-   "not": "1.570-1.580 geçilirse alınır (tuzağa düşmemek için 1.580). 4 saatlikte SuperTrend al'a döndü."
+   "not": "Destek 1.440, direnç 1.530."
   },
   {
    "ad": "XRP",
    "yahoo": "XRP-USD",
    "tur": "ustunde",
-   "seviye": 0.825,
+   "seviye": 0.8,
    "destek": [
-    0.8,
-    0.7
+    0.765
    ],
    "direnc": [],
-   "not": "0,80'de biraz, 0,825 geçilince biraz daha alınabilir."
+   "not": "Destek 0,765'e çok yakın; direnç 0,80. Hızlı hareket etmek gerekiyor."
   },
   {
    "ad": "Solana",
    "yahoo": "SOL-USD",
    "tur": "ustunde",
-   "seviye": 63,
+   "seviye": 60,
    "destek": [
-    52
+    58
    ],
    "direnc": [],
-   "not": "8 saatlikte net düşüş; 63 geçilirse iyi olur."
+   "not": "Destek 58, direnç 60."
   },
   {
    "ad": "Nvidia",
@@ -228,7 +228,7 @@
     44,
     46
    ],
-   "not": "39 üstünde, al'a döndü; 46'ya yakın yerlere gidebilir. Bellek satışı geçici görülüyor."
+   "not": "39 geçildi, yön yukarı."
   }
  ]
 }
