@@ -140,8 +140,12 @@
    "destek": [
     19
    ],
-   "direnc": [],
-   "not": "19 üstünde alınır; uzay hisseleri toparlanıyor."
+   "direnc": [
+    22,
+    23,
+    26
+   ],
+   "not": "Uzay için en uygun ETF (%26 SpaceX, %11 Rocket Lab). 19 üstünde alım; 22 ve 26 zorlu bölgeler, düşüş trendinin bitmesi için 23 üstünde kalmalı. Hedefler 32-37."
   },
   {
    "ad": "Bitcoin",
@@ -239,9 +243,33 @@
     140
    ],
    "direnc": [
-    166
+    165,
+    179
    ],
-   "not": "19 Ara: 140 üstünde al'a döndü, al pozisyonunda; yukarıda 166 direnci."
+   "not": "Uzay videosu (21 Ara): Fibonacci hedefleri 165, sonra 179; 1 yıl içinde 246 (analist ortalaması 253). 140 üstünde al pozisyonu."
+  },
+  {
+   "ad": "AST SpaceMobile",
+   "yahoo": "ASTS",
+   "tur": "ustunde",
+   "seviye": 31,
+   "destek": [],
+   "direnc": [
+    56
+   ],
+   "not": "30,7-31 tepesi aşılmadan alım önermiyor."
+  },
+  {
+   "ad": "Rocket Lab",
+   "yahoo": "RKLB",
+   "tur": "yok",
+   "seviye": 1,
+   "destek": [],
+   "direnc": [
+    90,
+    127
+   ],
+   "not": "Analist hedefi 90 (%45), 127 (%106). Neutron başarılı olursa 200'e yol var."
   }
  ]
 }
