@@ -229,6 +229,19 @@
     46
    ],
    "not": "39 geçildi, yön yukarı."
+  },
+  {
+   "ad": "SpaceX",
+   "yahoo": "SPCX",
+   "tur": "ustunde",
+   "seviye": 140,
+   "destek": [
+    140
+   ],
+   "direnc": [
+    166
+   ],
+   "not": "19 Ara: 140 üstünde al'a döndü, al pozisyonunda; yukarıda 166 direnci."
   }
  ]
 }
