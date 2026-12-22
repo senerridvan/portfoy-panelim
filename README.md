@@ -5,8 +5,10 @@ kendini her gün güncelleyen basit bir takip paneli.
 
 **Sürüm 16 · Aralık 2026**
 
-**Sekmeler:** Portföyüm · Isı haritası · Araçlar · Panel · Tetikleyiciler · Piyasa · Sektör ETF akışları · Seviyeler · Olasılıklar · BIST bilanço
+**Sekmeler:** Bugün · Portföyüm · Isı haritası · Araçlar · Panel · Tetikleyiciler · Piyasa · Sektör ETF akışları · Seviyeler · Olasılıklar · BIST bilanço
 
+- **Bugün:** Ana ekran. Elindekiler için tut/sat, diğer varlıklar için "Mantıklı / Bekle / Mantıksız" ve tek satır neden.
+  Karar gerçek para akışı ile 50 ve 200 günlük ortalamalardan hesaplanır; "Mantıklı" için gerçek para girişi şarttır.
 - **Portföyüm:** Varlıklarını bir kez gir; anlık değer, kâr/zarar, dağılım, S&P 500 ile karşılaştırma, günün özeti, ekonomik takvim
   ve fiyat alarmları. Girdiklerin yalnızca kendi tarayıcında saklanır. Yaklaşık 230 varlık: ABD hisse ve fonları, BIST 100, altın, kripto.
 - **Isı haritası:** Sektörler, ABD hisseleri ve BIST 100; son seans, 1 hafta, 1 ay, 3 ay, yılbaşından beri.

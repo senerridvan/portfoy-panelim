@@ -151,28 +151,41 @@
 </header>
 
 <nav id="nav">
+  <button data-t="bugun">Bugün</button>
   <button data-t="portfoy">Portföyüm</button>
-  <button data-t="isi">Isı haritası</button>
   <button data-t="arac">Araçlar</button>
-  <button data-t="panel" class="on">Panel</button>
-  <button data-t="tetik">Tetikleyiciler</button>
-  <button data-t="piyasa">Piyasa</button>
-  <button data-t="akis">Sektör ETF akışları</button>
-  <button data-t="seviye">Seviyeler</button>
-  <button data-t="olas">Olasılıklar</button>
-  <button data-t="bist">BIST bilanço</button>
+  <details class="daha" id="daha"><summary>Daha fazla</summary><div>
+    <button data-t="isi">Isı haritası</button>
+    <button data-t="akis">Para akışı ayrıntısı</button>
+    <button data-t="seviye">Seviyeler</button>
+    <button data-t="piyasa">Piyasa ve haberler</button>
+    <button data-t="olas">Olasılıklar</button>
+    <button data-t="bist">BIST bilanço</button>
+    <button data-t="tetik">Tetikleyiciler</button>
+    <button data-t="panel" class="on">Plan ve takvim</button>
+  </div></details>
 </nav>
 
 <div id="banner"></div>
+
+<!-- ============ BUGÜN ============ -->
+<section class="tab" id="t-bugun">
+  <div class="bg-bas" id="bgBas"></div>
+  <div class="bg-serit" id="bgSerit"></div>
+  <div class="card" id="bgElde"></div>
+  <div class="card"><div class="bas"><h2>Alım için</h2><span class="note" id="bgNot"></span></div><div id="bgListe"></div></div>
+  <div class="pf-iki esit">
+    <div class="card" id="bgAkis"></div>
+    <div class="card"><h2>Sıradaki önemli günler</h2><div id="bgTakvim"></div></div>
+  </div>
+</section>
 
 <!-- ============ PORTFÖYÜM ============ -->
 <section class="tab" id="t-portfoy">
   <div id="pfUyari"></div>
   <div class="pf-ust">
     <div class="card pf-hero" id="pfHero"></div>
-    <div class="card" id="pfHava"></div>
   </div>
-  <div class="card pf-ozet" id="pfOzet"></div>
   <div id="pfDolu">
     <div class="pf-iki">
       <div class="card"><div class="bas"><h2>Performans</h2><div class="seg" id="pfSure"></div></div><div id="pfGrafik"></div><div class="note" id="pfGrafikNot"></div></div>
@@ -185,7 +198,7 @@
     <div class="card"><div class="bas"><h2>Fiyat alarmlarım</h2><button class="btn" id="alarmBtn">Alarm kur</button></div><div id="pfAlarm"></div></div>
   </div>
   <div class="card pf-yedek"><div><b>Yedek</b><div class="note">Portföyün yalnızca bu cihazda durur. Başka cihaza geçmek için yedeği indir, orada yükle.</div></div>
-    <div class="seg"><button id="yedekIndir">Yedeği indir</button><button id="yedekYukle">Yedek yükle</button></div><input type="file" id="yedekDosya" accept=".json,application/json" hidden></div>
+    <div class="seg"><button id="yedekIndir">Yedeği indir</button><button id="yedekYukle">Yedek yükle</button><button id="kilitBtn">Yorum anahtarı</button></div><input type="file" id="yedekDosya" accept=".json,application/json" hidden></div>
 </section>
 
 <!-- ============ ISI HARİTASI ============ -->
@@ -287,7 +300,7 @@
 
 <!-- ============ OLASILIKLAR ============ -->
 <section class="tab" id="t-seviye">
-  <div class="banner info" id="kanalBaslik"></div>
+  <div class="banner info" id="kanalBaslik"></div><div id="kanalEski"></div>
   <div class="grid" id="kanalOzet"></div>
   <h2>Seviye tablosu</h2>
   <div class="note" style="margin-bottom:8px">Durum son fiyata göre. <b>Teyitli</b> = son iki günün kapanışı da şartı sağlıyor. Seans sırasında güncellersen son fiyat anlık fiyattır; yorumcunun "1-1,5 saat üstünde kalsın" şartını kapanışa kadar bekleyerek ya da tekrar güncelleyerek kontrol et. Seviyeleri <b>seviyeler.json</b> dosyasından değiştirirsin.</div>
