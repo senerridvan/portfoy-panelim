@@ -35,6 +35,7 @@ jobs:
         run: |
           git config user.name "panel-bot"
           git config user.email "panel-bot@users.noreply.github.com"
-          git add veri.js pay_gecmisi.json bilanco_onbellek.json bist100.txt || true
+          git add veri.js pay_gecmisi.json bilanco_onbellek.json bist100.txt gecmis.js takvim.js fiyatlar.json || true
           git diff --staged --quiet || git commit -m "Veri güncellemesi $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --autostash -X theirs
           git push

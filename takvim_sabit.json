@@ -1,0 +1,33 @@
+{
+ "aciklama": "Elle girilen resmi tarihler. Kaynak: federalreserve.gov, tcmb.gov.tr, nyse.com. saat: TSİ, ny: New York saati.",
+ "olaylar": [
+  {"g":"2026-12-24","ad":"ABD borsası yarım gün","ny":"13:00","tur":"tatil","not":"Noel öncesi erken kapanış"},
+  {"g":"2026-12-25","ad":"ABD borsası kapalı","tur":"tatil","not":"Noel"},
+  {"g":"2027-01-01","ad":"ABD ve Türkiye borsaları kapalı","tur":"tatil","not":"Yılbaşı"},
+  {"g":"2027-01-18","ad":"ABD borsası kapalı","tur":"tatil","not":"Martin Luther King Günü"},
+  {"g":"2027-01-21","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-01-27","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-02-11","ad":"TCMB Enflasyon Raporu","tur":"veri","onem":2},
+  {"g":"2027-02-15","ad":"ABD borsası kapalı","tur":"tatil","not":"Başkanlar Günü"},
+  {"g":"2027-03-17","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-03-18","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-03-26","ad":"ABD borsası kapalı","tur":"tatil","not":"Kutsal Cuma"},
+  {"g":"2027-04-22","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-04-28","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-05-31","ad":"ABD borsası kapalı","tur":"tatil","not":"Anma Günü"},
+  {"g":"2027-06-09","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-06-10","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-06-18","ad":"ABD borsası kapalı","tur":"tatil","not":"Juneteenth"},
+  {"g":"2027-07-05","ad":"ABD borsası kapalı","tur":"tatil","not":"Bağımsızlık Günü"},
+  {"g":"2027-07-22","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-07-28","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-09-06","ad":"ABD borsası kapalı","tur":"tatil","not":"İşçi Bayramı"},
+  {"g":"2027-09-15","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-09-16","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-10-21","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-11-17","ad":"Fed faiz kararı","ny":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-11-25","ad":"ABD borsası kapalı","tur":"tatil","not":"Şükran Günü"},
+  {"g":"2027-12-16","ad":"TCMB faiz kararı","saat":"14:00","tur":"faiz","onem":3},
+  {"g":"2027-12-24","ad":"ABD borsası kapalı","tur":"tatil","not":"Noel"}
+ ]
+}

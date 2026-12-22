@@ -18,7 +18,7 @@ concurrency:
 jobs:
   anlik:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,13 +27,15 @@ jobs:
       - name: Fiyatları çek
         env:
           PYTHONUTF8: "1"
-        run: python anlik.py
+        run: |
+          python anlik.py
+          python fiyatlar.py
       - name: Kaydet
         run: |
           git config user.name "panel-bot"
           git config user.email "panel-bot@users.noreply.github.com"
-          git add anlik.json
+          git add anlik.json fiyatlar.json
           git diff --staged --quiet && exit 0
           git commit -m "Anlık fiyat $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase --autostash
+          git pull --rebase --autostash -X theirs
           git push
