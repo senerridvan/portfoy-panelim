@@ -4,19 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portföy Panelim</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="theme-color" content="#1f5f4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panelim">
+<script>try{var _t=JSON.parse(localStorage.getItem("tema"));if(_t)document.documentElement.dataset.tema=_t}catch(e){}</script>
 <style>
   :root{
     --bg:#f4f3ef; --card:#ffffff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e4e2db;
     --accent:#1f5f4a; --accent-soft:#e3efe9; --warn:#a15c00; --warn-soft:#fbefdc;
-    --bad:#a33a2c; --bad-soft:#f8e3df; --info:#2d5a8c; --info-soft:#e2ebf5; --gray-soft:#ecebe6;
+    --bad:#a33a2c; --bad-soft:#f8e3df; --info:#4a4a45; --info-soft:#eae8e1; --gray-soft:#ecebe6;
     --pos:22,128,82; --neg:190,60,45;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#141412; --card:#1d1d1a; --ink:#ecebe6; --muted:#9a988f; --line:#33322e;
+    :root:not([data-tema="acik"]){ --bg:#141412; --card:#1d1d1a; --ink:#ecebe6; --muted:#9a988f; --line:#33322e;
       --accent:#6fc2a1; --accent-soft:#1f3a30; --warn:#e7a54a; --warn-soft:#3b2c16;
-      --bad:#e88a7c; --bad-soft:#3d221d; --info:#8db6e6; --info-soft:#1e2c3d; --gray-soft:#2a2a26;
+      --bad:#e88a7c; --bad-soft:#3d221d; --info:#c9c6bb; --info-soft:#2b2a26; --gray-soft:#2a2a26;
       --pos:80,190,140; --neg:235,120,105; }
   }
+  :root[data-tema="koyu"]{ --bg:#141412; --card:#1d1d1a; --ink:#ecebe6; --muted:#9a988f; --line:#33322e;
+      --accent:#6fc2a1; --accent-soft:#1f3a30; --warn:#e7a54a; --warn-soft:#3b2c16;
+      --bad:#e88a7c; --bad-soft:#3d221d; --info:#c9c6bb; --info-soft:#2b2a26; --gray-soft:#2a2a26;
+      --pos:80,190,140; --neg:235,120,105; }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   .wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
@@ -33,7 +44,7 @@
   .banner.warn{background:var(--warn-soft);color:var(--warn)}
   .banner.info{background:var(--info-soft);color:var(--info)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
-  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .kpi .lbl{color:var(--muted);font-size:12px}
   .kpi .val{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
@@ -93,7 +104,7 @@
   .est{opacity:.85}
   .bars svg text{font:11px -apple-system,Segoe UI,sans-serif;fill:var(--ink)}
   .trig td{padding:9px 10px}
-  .ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+  .ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
   .ocard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--line)}
   .ocard.ok{border-top-color:rgb(var(--pos))}.ocard.no{border-top-color:rgb(var(--neg))}.ocard.mid{border-top-color:var(--warn)}
   .ocard .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -122,6 +133,7 @@
   footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .btn{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 </style>
+<link rel="stylesheet" href="portfoy.css">
 </head>
 <body>
 <div class="wrap">
@@ -131,13 +143,17 @@
     <h1>Portföy Panelim</h1>
     <div class="sub" id="updTxt">Veri yükleniyor…</div>
   </div>
+  <div class="ara"><input id="araKutu" type="search" placeholder="Hisse, fon, kripto ara" autocomplete="off" aria-label="Varlık ara"><div id="araSonuc" hidden></div></div>
   <div class="clock">
     <div class="sub" id="dateTxt"></div>
-    <b id="timeTxt"></b> <span class="sub">TSİ</span>
+    <b id="timeTxt"></b> <span class="sub">TSİ</span> <button class="btn" id="temaBtn" title="Görünüm">Koyu</button>
   </div>
 </header>
 
 <nav id="nav">
+  <button data-t="portfoy">Portföyüm</button>
+  <button data-t="isi">Isı haritası</button>
+  <button data-t="arac">Araçlar</button>
   <button data-t="panel" class="on">Panel</button>
   <button data-t="tetik">Tetikleyiciler</button>
   <button data-t="piyasa">Piyasa</button>
@@ -149,9 +165,49 @@
 
 <div id="banner"></div>
 
+<!-- ============ PORTFÖYÜM ============ -->
+<section class="tab" id="t-portfoy">
+  <div id="pfUyari"></div>
+  <div class="pf-ust">
+    <div class="card pf-hero" id="pfHero"></div>
+    <div class="card" id="pfHava"></div>
+  </div>
+  <div class="card pf-ozet" id="pfOzet"></div>
+  <div id="pfDolu">
+    <div class="pf-iki">
+      <div class="card"><div class="bas"><h2>Performans</h2><div class="seg" id="pfSure"></div></div><div id="pfGrafik"></div><div class="note" id="pfGrafikNot"></div></div>
+      <div class="card"><h2>Dağılım</h2><div id="pfDagilim"></div></div>
+    </div>
+  </div>
+  <div class="card"><div class="bas"><h2>Varlıklarım</h2><button class="btn ana" id="pfEkleBtn">Varlık ekle</button></div><div id="pfTablo"></div></div>
+  <div class="pf-iki">
+    <div class="card"><h2>Önümüzdeki günler</h2><div id="pfTakvim"></div></div>
+    <div class="card"><div class="bas"><h2>Fiyat alarmlarım</h2><button class="btn" id="alarmBtn">Alarm kur</button></div><div id="pfAlarm"></div></div>
+  </div>
+  <div class="card pf-yedek"><div><b>Yedek</b><div class="note">Portföyün yalnızca bu cihazda durur. Başka cihaza geçmek için yedeği indir, orada yükle.</div></div>
+    <div class="seg"><button id="yedekIndir">Yedeği indir</button><button id="yedekYukle">Yedek yükle</button></div><input type="file" id="yedekDosya" accept=".json,application/json" hidden></div>
+</section>
+
+<!-- ============ ISI HARİTASI ============ -->
+<section class="tab" id="t-isi">
+  <div class="toolbar"><div class="seg" id="isiGrup"></div><div class="seg" id="isiSure"></div></div>
+  <div class="note" id="isiNot"></div>
+  <div class="isi" id="isiHarita"></div>
+</section>
+
+<!-- ============ ARAÇLAR ============ -->
+<section class="tab" id="t-arac">
+  <div class="arac">
+    <div class="card" id="aAlsat"></div>
+    <div class="card" id="aDagit"></div>
+    <div class="card" id="aSok"></div>
+    <div class="card" id="aHedef"></div>
+  </div>
+</section>
+
 <!-- ============ PANEL ============ -->
 <section class="tab on" id="t-panel">
-  <div class="grid">
+  <div class="grid" id="panelElle">
     <div class="card kpi"><div class="lbl">VOO ($)</div><input id="h_voo" inputmode="decimal"></div>
     <div class="card kpi"><div class="lbl">QQQ ($)</div><input id="h_qqq" inputmode="decimal"></div>
     <div class="card kpi"><div class="lbl">BTC ($)</div><input id="h_btc" inputmode="decimal"></div>
@@ -310,7 +366,11 @@
 </div>
 
 
+<div id="kart" class="kart" hidden></div>
+<div id="tost" aria-live="polite"></div>
 <script src="veri.js"></script>
+<script src="gecmis.js" onerror="this.remove()"></script>
+<script src="takvim.js" onerror="this.remove()"></script>
 <script src="kisisel.js" onerror="this.remove()"></script>
 <script>
 const V = window.PANEL_VERI || null;
@@ -975,5 +1035,6 @@ renderClock(); renderBanner(); renderHoldings(); renderPlan(); renderChecks(); r
 setInterval(renderClock,30000);
 window.addEventListener("resize",()=>{ if(document.getElementById("t-akis").classList.contains("on")) renderFlow(); });
 </script>
+<script src="portfoy.js"></script>
 </body>
 </html>

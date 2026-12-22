@@ -587,6 +587,15 @@ if __name__ == "__main__":
             f.write("window.PANEL_VERI = ")
             json.dump(veri, f, ensure_ascii=False)
             f.write(";\n")
+        if not veri["demo"]:  # Portföyüm sekmesi: geçmiş fiyatlar ve ekonomik takvim
+            for ad, is_ in (("Takvim", lambda: __import__("takvim").calistir(AYAR.get("fred_api_anahtari"), log)),
+                            ("Geçmiş fiyatlar", lambda: __import__("fiyatlar").gecmis()),
+                            ("Son fiyatlar", lambda: __import__("fiyatlar").fiyatlar())):
+                try:
+                    log(ad + " hazırlanıyor...")
+                    is_()
+                except Exception as e:
+                    log(f"{ad} yapılamadı: {type(e).__name__}")
         log(f"Tamam: {dolu} fiyat, {len(HATALAR)} hata. Dosya: {OUT_JS}")
     except SystemExit:
         raise
