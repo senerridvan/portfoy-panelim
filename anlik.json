@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2026-12-24 22:47",
+ "guncelleme_utc": "2026-12-24 23:42",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-21",
  "kurallar": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
@@ -96,7 +96,7 @@
    "seans_fiyati": 3646.7,
    "gun_yuksek": 3677.6,
    "gun_dusuk": 3621.4,
-   "onceki_kapanis": 3618.6
+   "onceki_kapanis": 3646.7
   },
   {
    "ad": "Gümüş",
@@ -114,7 +114,7 @@
    "seans_fiyati": 42.753,
    "gun_yuksek": 43.065,
    "gun_dusuk": 41.85,
-   "onceki_kapanis": 41.807
+   "onceki_kapanis": 42.753
   },
   {
    "ad": "IGV (yazılım)",
@@ -244,10 +244,10 @@
     47800
    ],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 5.47,
-   "fiyat": 48833.171875,
-   "zaman_utc": "2026-12-24 22:47",
-   "seans_fiyati": 48833.17,
+   "uzaklik_yuzde": 6.49,
+   "fiyat": 49306.269531,
+   "zaman_utc": "2026-12-24 23:43",
+   "seans_fiyati": 49306.27,
    "gun_yuksek": 49840.766,
    "gun_dusuk": 46905.84,
    "onceki_kapanis": 47000.47
@@ -262,10 +262,10 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 1.44,
-   "fiyat": 1552.030029,
-   "zaman_utc": "2026-12-24 22:47",
-   "seans_fiyati": 1552.03,
+   "uzaklik_yuzde": 2.09,
+   "fiyat": 1562.040039,
+   "zaman_utc": "2026-12-24 23:43",
+   "seans_fiyati": 1562.04,
    "gun_yuksek": 1598.859,
    "gun_dusuk": 1520.573,
    "onceki_kapanis": 1524.096
@@ -280,10 +280,10 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 0.97,
-   "fiyat": 0.8078,
-   "zaman_utc": "2026-12-24 22:47",
-   "seans_fiyati": 0.8078,
+   "uzaklik_yuzde": 1.47,
+   "fiyat": 0.8118,
+   "zaman_utc": "2026-12-24 23:43",
+   "seans_fiyati": 0.8118,
    "gun_yuksek": 0.8216318,
    "gun_dusuk": 0.7716788,
    "onceki_kapanis": 0.7745851
@@ -298,10 +298,10 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 1.25,
-   "fiyat": 60.75,
-   "zaman_utc": "2026-12-24 22:47",
-   "seans_fiyati": 60.75,
+   "uzaklik_yuzde": 2.13,
+   "fiyat": 61.279999,
+   "zaman_utc": "2026-12-24 23:43",
+   "seans_fiyati": 61.28,
    "gun_yuksek": 62.010742,
    "gun_dusuk": 58.813927,
    "onceki_kapanis": 59.146927
@@ -475,7 +475,7 @@
    "seans_fiyati": 28272.5,
    "gun_yuksek": 28389.5,
    "gun_dusuk": 28057.75,
-   "onceki_kapanis": 28142.5
+   "onceki_kapanis": 28272.5
   },
   {
    "ad": "S&P 500 vadeli",
@@ -485,7 +485,7 @@
    "seans_fiyati": 7494.25,
    "gun_yuksek": 7499.5,
    "gun_dusuk": 7440.0,
-   "onceki_kapanis": 7441.5
+   "onceki_kapanis": 7494.25
   },
   {
    "ad": "10 yıllık faiz",
@@ -525,7 +525,7 @@
    "seans_fiyati": 3646.7,
    "gun_yuksek": 3677.6,
    "gun_dusuk": 3621.4,
-   "onceki_kapanis": 3618.6
+   "onceki_kapanis": 3646.7
   },
   {
    "ad": "Gümüş",
@@ -535,7 +535,7 @@
    "seans_fiyati": 42.753,
    "gun_yuksek": 43.065,
    "gun_dusuk": 41.85,
-   "onceki_kapanis": 41.807
+   "onceki_kapanis": 42.753
   },
   {
    "ad": "TLT (uzun vadeli ABD tahvili)",
