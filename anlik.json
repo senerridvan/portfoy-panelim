@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2026-12-25 03:55",
+ "guncelleme_utc": "2026-12-25 04:59",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-21",
  "kurallar": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
@@ -20,7 +20,7 @@
    "seans_fiyati": 11094.44,
    "gun_yuksek": 11141.61,
    "gun_dusuk": 11014.41,
-   "onceki_kapanis": 11098.0
+   "onceki_kapanis": 10949.4
   },
   {
    "ad": "Nasdaq 100",
@@ -244,10 +244,10 @@
     47800
    ],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 6.59,
-   "fiyat": 49349.210938,
-   "zaman_utc": "2026-12-25 03:55",
-   "seans_fiyati": 49349.21,
+   "uzaklik_yuzde": 6.54,
+   "fiyat": 49328.628906,
+   "zaman_utc": "2026-12-25 04:59",
+   "seans_fiyati": 49328.63,
    "gun_yuksek": 49562.06,
    "gun_dusuk": 49099.426,
    "onceki_kapanis": 49192.812
@@ -262,10 +262,10 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 2.26,
-   "fiyat": 1564.599976,
-   "zaman_utc": "2026-12-25 03:55",
-   "seans_fiyati": 1564.6,
+   "uzaklik_yuzde": 2.18,
+   "fiyat": 1563.310059,
+   "zaman_utc": "2026-12-25 04:59",
+   "seans_fiyati": 1563.31,
    "gun_yuksek": 1570.9067,
    "gun_dusuk": 1555.7148,
    "onceki_kapanis": 1560.1012
@@ -280,10 +280,10 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 1.32,
-   "fiyat": 0.8106,
-   "zaman_utc": "2026-12-25 03:55",
-   "seans_fiyati": 0.8106,
+   "uzaklik_yuzde": 1.24,
+   "fiyat": 0.8099,
+   "zaman_utc": "2026-12-25 04:59",
+   "seans_fiyati": 0.8099,
    "gun_yuksek": 0.81675,
    "gun_dusuk": 0.8089119,
    "onceki_kapanis": 0.8121528
@@ -298,10 +298,10 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 2.43,
-   "fiyat": 61.459999,
-   "zaman_utc": "2026-12-25 03:55",
-   "seans_fiyati": 61.46,
+   "uzaklik_yuzde": 2.18,
+   "fiyat": 61.310001,
+   "zaman_utc": "2026-12-25 04:59",
+   "seans_fiyati": 61.31,
    "gun_yuksek": 61.560932,
    "gun_dusuk": 61.07157,
    "onceki_kapanis": 61.258152
