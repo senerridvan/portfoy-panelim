@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2026-12-25 23:39",
+ "guncelleme_utc": "2026-12-26 01:01",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-21",
  "kurallar": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
@@ -91,7 +91,7 @@
    ],
    "durum": "bekle",
    "uzaklik_yuzde": -4.05,
-   "fiyat": 3646.100098,
+   "fiyat": 3646.199951,
    "zaman_utc": "2026-12-24 18:00",
    "seans_fiyati": 3646.7,
    "gun_yuksek": 3677.6,
@@ -244,13 +244,13 @@
     47800
    ],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 7.67,
-   "fiyat": 49850.480469,
-   "zaman_utc": "2026-12-25 23:39",
-   "seans_fiyati": 49850.48,
-   "gun_yuksek": 50582.84,
-   "gun_dusuk": 49099.426,
-   "onceki_kapanis": 49192.812
+   "uzaklik_yuzde": 7.63,
+   "fiyat": 49832.300781,
+   "zaman_utc": "2026-12-26 01:01",
+   "seans_fiyati": 49832.3,
+   "gun_yuksek": 49904.906,
+   "gun_dusuk": 49705.94,
+   "onceki_kapanis": 49857.883
   },
   {
    "ad": "Ethereum",
@@ -262,13 +262,13 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 3.73,
-   "fiyat": 1587.140015,
-   "zaman_utc": "2026-12-25 23:39",
-   "seans_fiyati": 1587.14,
-   "gun_yuksek": 1621.7766,
-   "gun_dusuk": 1555.7148,
-   "onceki_kapanis": 1560.1012
+   "uzaklik_yuzde": 3.65,
+   "fiyat": 1585.869995,
+   "zaman_utc": "2026-12-26 01:01",
+   "seans_fiyati": 1585.87,
+   "gun_yuksek": 1588.1127,
+   "gun_dusuk": 1582.0345,
+   "onceki_kapanis": 1587.8922
   },
   {
    "ad": "XRP",
@@ -280,13 +280,13 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 2.22,
-   "fiyat": 0.8178,
-   "zaman_utc": "2026-12-25 23:39",
-   "seans_fiyati": 0.8178,
-   "gun_yuksek": 0.8313798,
-   "gun_dusuk": 0.8082785,
-   "onceki_kapanis": 0.8121528
+   "uzaklik_yuzde": 2.07,
+   "fiyat": 0.8166,
+   "zaman_utc": "2026-12-26 01:01",
+   "seans_fiyati": 0.8166,
+   "gun_yuksek": 0.8190096,
+   "gun_dusuk": 0.8146511,
+   "onceki_kapanis": 0.81885153
   },
   {
    "ad": "Solana",
@@ -298,13 +298,13 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 2.15,
-   "fiyat": 61.290001,
-   "zaman_utc": "2026-12-25 23:39",
-   "seans_fiyati": 61.29,
-   "gun_yuksek": 62.552307,
-   "gun_dusuk": 60.78579,
-   "onceki_kapanis": 61.258152
+   "uzaklik_yuzde": 1.92,
+   "fiyat": 61.150002,
+   "zaman_utc": "2026-12-26 01:01",
+   "seans_fiyati": 61.15,
+   "gun_yuksek": 61.36146,
+   "gun_dusuk": 61.10769,
+   "onceki_kapanis": 61.36146
   },
   {
    "ad": "Nvidia",
@@ -343,7 +343,7 @@
    "zaman_utc": "2026-12-24 21:59",
    "seans_fiyati": 760.19,
    "gun_yuksek": 783.124,
-   "gun_dusuk": 755.28,
+   "gun_dusuk": 755.34,
    "onceki_kapanis": 771.03
   },
   {
@@ -520,7 +520,7 @@
   {
    "ad": "Altın",
    "yahoo": "GC=F",
-   "fiyat": 3646.100098,
+   "fiyat": 3646.199951,
    "zaman_utc": "2026-12-24 18:00",
    "seans_fiyati": 3646.7,
    "gun_yuksek": 3677.6,
