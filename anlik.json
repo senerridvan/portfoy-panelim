@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2026-12-26 03:49",
+ "guncelleme_utc": "2026-12-26 04:50",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-21",
  "kurallar": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
@@ -20,7 +20,7 @@
    "seans_fiyati": 11073.51,
    "gun_yuksek": 11129.64,
    "gun_dusuk": 11049.35,
-   "onceki_kapanis": 10949.4
+   "onceki_kapanis": 11094.4
   },
   {
    "ad": "Nasdaq 100",
@@ -244,12 +244,12 @@
     47800
    ],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 6.44,
-   "fiyat": 49281.648438,
-   "zaman_utc": "2026-12-26 03:49",
-   "seans_fiyati": 49281.65,
+   "uzaklik_yuzde": 5.63,
+   "fiyat": 48904.660156,
+   "zaman_utc": "2026-12-26 04:50",
+   "seans_fiyati": 48904.66,
    "gun_yuksek": 50038.78,
-   "gun_dusuk": 49330.35,
+   "gun_dusuk": 48758.344,
    "onceki_kapanis": 49857.883
   },
   {
@@ -262,12 +262,12 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 2.57,
-   "fiyat": 1569.310059,
-   "zaman_utc": "2026-12-26 03:49",
-   "seans_fiyati": 1569.31,
+   "uzaklik_yuzde": 1.67,
+   "fiyat": 1555.540039,
+   "zaman_utc": "2026-12-26 04:50",
+   "seans_fiyati": 1555.54,
    "gun_yuksek": 1592.502,
-   "gun_dusuk": 1567.9762,
+   "gun_dusuk": 1552.1602,
    "onceki_kapanis": 1587.8922
   },
   {
@@ -280,12 +280,12 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 1.0,
-   "fiyat": 0.808,
-   "zaman_utc": "2026-12-26 03:49",
-   "seans_fiyati": 0.808,
+   "uzaklik_yuzde": 0.09,
+   "fiyat": 0.8007,
+   "zaman_utc": "2026-12-26 04:50",
+   "seans_fiyati": 0.8007,
    "gun_yuksek": 0.8192681,
-   "gun_dusuk": 0.80860394,
+   "gun_dusuk": 0.7995785,
    "onceki_kapanis": 0.81885153
   },
   {
@@ -297,13 +297,13 @@
     58
    ],
    "direnc": [],
-   "durum": "alinabilir",
-   "uzaklik_yuzde": 0.67,
-   "fiyat": 60.400002,
-   "zaman_utc": "2026-12-26 03:49",
-   "seans_fiyati": 60.4,
+   "durum": "sinirda",
+   "uzaklik_yuzde": -0.48,
+   "fiyat": 59.709999,
+   "zaman_utc": "2026-12-26 04:50",
+   "seans_fiyati": 59.71,
    "gun_yuksek": 61.46329,
-   "gun_dusuk": 60.45865,
+   "gun_dusuk": 59.60913,
    "onceki_kapanis": 61.36146
   },
   {
