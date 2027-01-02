@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2027-01-02 06:57",
+ "guncelleme_utc": "2027-01-02 07:56",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-21",
  "kurallar": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
@@ -20,7 +20,7 @@
    "seans_fiyati": 11762.39,
    "gun_yuksek": 11790.88,
    "gun_dusuk": 11528.31,
-   "onceki_kapanis": 11516.9
+   "onceki_kapanis": 11516.85
   },
   {
    "ad": "Nasdaq 100",
@@ -244,10 +244,10 @@
     47800
    ],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 1.3,
-   "fiyat": 46900.261719,
-   "zaman_utc": "2027-01-02 06:57",
-   "seans_fiyati": 46900.26,
+   "uzaklik_yuzde": 0.98,
+   "fiyat": 46752.589844,
+   "zaman_utc": "2027-01-02 07:56",
+   "seans_fiyati": 46752.59,
    "gun_yuksek": 47337.44,
    "gun_dusuk": 46574.406,
    "onceki_kapanis": 47337.44
@@ -262,10 +262,10 @@
    ],
    "direnc": [],
    "durum": "sinirda",
-   "uzaklik_yuzde": -0.35,
-   "fiyat": 1524.699951,
-   "zaman_utc": "2027-01-02 06:57",
-   "seans_fiyati": 1524.7,
+   "uzaklik_yuzde": -0.62,
+   "fiyat": 1520.589966,
+   "zaman_utc": "2027-01-02 07:56",
+   "seans_fiyati": 1520.59,
    "gun_yuksek": 1550.0525,
    "gun_dusuk": 1519.6234,
    "onceki_kapanis": 1548.7233
@@ -280,12 +280,12 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -10.34,
-   "fiyat": 0.7173,
-   "zaman_utc": "2027-01-02 06:57",
-   "seans_fiyati": 0.7173,
+   "uzaklik_yuzde": -10.66,
+   "fiyat": 0.7147,
+   "zaman_utc": "2027-01-02 07:56",
+   "seans_fiyati": 0.7147,
    "gun_yuksek": 0.7293815,
-   "gun_dusuk": 0.716094,
+   "gun_dusuk": 0.7149848,
    "onceki_kapanis": 0.7293815
   },
   {
@@ -298,10 +298,10 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -4.33,
-   "fiyat": 57.400002,
-   "zaman_utc": "2027-01-02 06:57",
-   "seans_fiyati": 57.4,
+   "uzaklik_yuzde": -4.67,
+   "fiyat": 57.200001,
+   "zaman_utc": "2027-01-02 07:56",
+   "seans_fiyati": 57.2,
    "gun_yuksek": 58.56979,
    "gun_dusuk": 57.21032,
    "onceki_kapanis": 58.56979
