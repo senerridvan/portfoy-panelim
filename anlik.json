@@ -1,5 +1,5 @@
 {
- "guncelleme_utc": "2027-01-01 23:39",
+ "guncelleme_utc": "2027-01-02 00:59",
  "tablo_kaynak": "Tunç Şatıroğlu (Kanal Finans)",
  "tablo_tarih": "2026-12-21",
  "kurallar": "21 Aralık sabah tablosu: Nasdaq'ta 27.400'e doğru geri çekilme alım fırsatı, yukarıda 28.500-29.000. S&P 500 düşeni kırdı, 7.500'e gidebilir. Altında 3.800 geçilmeden alım yok.",
@@ -244,13 +244,13 @@
     47800
    ],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 1.85,
-   "fiyat": 47157.679688,
-   "zaman_utc": "2027-01-01 23:39",
-   "seans_fiyati": 47157.68,
-   "gun_yuksek": 49581.598,
-   "gun_dusuk": 47057.113,
-   "onceki_kapanis": 49322.438
+   "uzaklik_yuzde": 1.06,
+   "fiyat": 46790.789062,
+   "zaman_utc": "2027-01-02 00:59",
+   "seans_fiyati": 46790.79,
+   "gun_yuksek": 47337.44,
+   "gun_dusuk": 46574.406,
+   "onceki_kapanis": 47337.44
   },
   {
    "ad": "Ethereum",
@@ -262,13 +262,13 @@
    ],
    "direnc": [],
    "durum": "alinabilir",
-   "uzaklik_yuzde": 0.72,
-   "fiyat": 1541.01001,
-   "zaman_utc": "2027-01-01 23:39",
-   "seans_fiyati": 1541.01,
-   "gun_yuksek": 1624.6129,
-   "gun_dusuk": 1542.6405,
-   "onceki_kapanis": 1597.6152
+   "uzaklik_yuzde": 0.26,
+   "fiyat": 1534.0,
+   "zaman_utc": "2027-01-02 00:59",
+   "seans_fiyati": 1534.0,
+   "gun_yuksek": 1548.7233,
+   "gun_dusuk": 1528.4559,
+   "onceki_kapanis": 1548.7233
   },
   {
    "ad": "XRP",
@@ -280,13 +280,13 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -9.2,
-   "fiyat": 0.7264,
-   "zaman_utc": "2027-01-01 23:39",
-   "seans_fiyati": 0.7264,
-   "gun_yuksek": 0.75376433,
-   "gun_dusuk": 0.7269643,
-   "onceki_kapanis": 0.73910785
+   "uzaklik_yuzde": -10.29,
+   "fiyat": 0.7177,
+   "zaman_utc": "2027-01-02 00:59",
+   "seans_fiyati": 0.7177,
+   "gun_yuksek": 0.7293815,
+   "gun_dusuk": 0.7176416,
+   "onceki_kapanis": 0.7293815
   },
   {
    "ad": "Solana",
@@ -298,13 +298,13 @@
    ],
    "direnc": [],
    "durum": "bekle",
-   "uzaklik_yuzde": -2.68,
-   "fiyat": 58.389999,
-   "zaman_utc": "2027-01-01 23:39",
-   "seans_fiyati": 58.39,
-   "gun_yuksek": 61.151695,
-   "gun_dusuk": 58.418587,
-   "onceki_kapanis": 59.759136
+   "uzaklik_yuzde": -4.22,
+   "fiyat": 57.470001,
+   "zaman_utc": "2027-01-02 00:59",
+   "seans_fiyati": 57.47,
+   "gun_yuksek": 58.56979,
+   "gun_dusuk": 57.36048,
+   "onceki_kapanis": 58.56979
   },
   {
    "ad": "Nvidia",
